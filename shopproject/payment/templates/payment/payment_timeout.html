@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="Middle Middle_top">
+    <div class="Section Section_column Section_columnRight">
+        <div class="wrap">
+            <div class="Section-content">
+                <div class="Order-block Order-block_OPEN">
+                    <header class="Section-header">
+                        <strong class="Section-title">Превышено время ожидания</strong>
+                    </header>
+                    <div class="Order-blockContent">
+                        <div class="Order-information">
+                            <div class="Order-informationIcon">
+                                <img src="{% static 'assets/img/icons/timeout.svg' %}" alt="timeout"/>
+                            </div>
+                            <div class="Order-informationText">
+                                <p>Подтверждение платежа для заказа <strong>#{{ order.id }}</strong> заняло больше времени, чем ожидалось.</p>
+                                <p>Пожалуйста, проверьте статус платежа позже или свяжитесь со службой поддержки.</p>
+
+                                <div class="Order-support">
+                                    <p><strong>Служба поддержки:</strong></p>
+                                    <p>Телефон: 8-800-123-4567</p>
+                                    <p>Email: support@example.com</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="Order-footer">
+                            <a class="btn btn_success" href="{% url 'order:order_detail' order.id %}">
+                                Проверить статус заказа
+                            </a>
+                            <a class="btn btn_muted" href="{% url 'core:index' %}">
+                                На главную
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.Order-support {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+}
+</style>
+{% endblock %}

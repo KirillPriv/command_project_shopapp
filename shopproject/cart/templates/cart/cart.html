@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}{% trans "Cart" %}{% endblock %}
+
+{% block content %}
+<div class="Middle Middle_top">
+    <div class="Section">
+        <div class="wrap">
+            <form class="form Cart" action="#" method="post">
+                {% if cart %}
+                    {% for cart_item in cart %}
+                        <div class="Cart-product">
+                            <div class="Cart-block Cart-block_row">
+                                <div class="Cart-block Cart-block_pict">
+                                    <a class="Cart-pict" href="{{ cart_item.product_price.product.get_absolute_url }}">
+                                        {% if cart_item.product_price.product.image %}
+                                            <img class="Cart-img" src="{{ cart_item.product_price.product.image.url }}" alt="{{ cart_item.product_price.product.name }}"/>
+                                        {% else %}
+                                            <div class="no-image-text">{% trans "No image available" %}</div>
+                                        {% endif %}
+                                    </a>
+                                </div>
+                                <div class="Cart-block Cart-block_info">
+                                    <a class="Cart-title" href="{{ cart_item.product_price.product.get_absolute_url }}">{{ cart_item.product_price.product.name }}</a>
+                                    <div class="Cart-desc">{{ cart_item.product_price.product.description|truncatechars:50 }}</div>
+                                </div>
+                                <div class="Cart-block Cart-block_price">
+                                    {% if cart_item.discount_applied %}
+                                         <div class="Cart-price">
+                                            <span style="text-decoration: line-through; color: #888;">
+                                                 {{ cart_item.price }}₽
+                                            </span>
+                                             <span style="color: #e60000; font-weight: bold; margin-left: 8px;">
+                                                {{ cart_item.discounted_price }}₽
+                                            </span>
+                                        </div>
+                                    {% else %}
+                                        <div class="Cart-price">{{ cart_item.product_price.price }}₽</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="Cart-block Cart-block_row">
+                                <div class="Cart-block Cart-block_seller">
+                                    {% blocktrans with seller_name=cart_item.product_price.seller.profile.shop_name %}
+                                        Seller: {{ seller_name }}
+                                    {% endblocktrans %}
+                                </div>
+                                <div class="Cart-block Cart-block_amount">
+                                    <div class="Cart-amount">
+                                        <div class="Amount">
+                                            <a class="Amount-remove" href="{% url 'cart:cart_decrement' cart_item.product_price.id %}"> </a>
+                                            <input class="Amount-input form-input" name="amount" type="text" value="{{ cart_item.quantity }}" readonly/>
+                                            <a class="Amount-add" href="{% url 'cart:cart_increment' cart_item.product_price.id %}"> </a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="Cart-block Cart-block_delete">
+                                    <a class="Cart-delete" href="{% url 'cart:cart_remove' cart_item.product_price.id %}">
+                                        <img src="{% static 'frontend/assets/img/icons/card/delete.svg' %}" alt="{% trans 'Delete' %}"/>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <div style="height: 50px;"></div>
+                        <p align="center">{% trans "Your cart is empty." %}</p>
+                    <div style="height: 50px;"></div>
+                {% endif %}
+                <div class="Cart-total">
+                    <div class="Cart-block Cart-block_total">
+                        <strong class="Cart-title">{% trans "Total:" %}</strong>
+                        <span class="Cart-price">{{ cart.get_total_discounted_price }}₽</span>
+                    </div>
+                    <div class="Cart-block">
+                        <a class="btn btn_success btn_lg" href="{% url 'order:checkout' %}">{% trans "Proceed to checkout" %}</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/ion-rangeslider/2.3.1/css/ion.rangeSlider.min.css"/>
+
+<script>
+  window.jqFull = null;
+</script>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js" onload="
+    window.jqFull = jQuery.noConflict(true);
+    window.jQuery = window.jqFull;
+    window.$ = window.jqFull;
+"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/ion-rangeslider/2.3.1/js/ion.rangeSlider.min.js" onload="
+    window.jQuery = window._jqBackup;
+    delete window._jqBackup;
+"></script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    window.jqFull(".CategoriesButton-title").on("click", function () {
+      window.jqFull(this).next(".CategoriesButton-content").slideToggle(200);
+    });
+  });
+</script>
+
+<script src="{% static 'frontend/assets/js/scripts.js' %}"></script>
+{% endblock %}

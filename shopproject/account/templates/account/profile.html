@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+
+{% load static %}
+{% load i18n %}
+
+{% block title %}
+{% trans "Profile" %}
+{% endblock %}
+
+{% block content %}
+<div class="Middle Middle_top">
+    <div class="Middle-top">
+        <div class="wrap">
+            <div class="Middle-header">
+                <h1 class="Middle-title">{% trans "Profile" %}</h1>
+                <ul class="breadcrumbs Middle-breadcrumbs">
+                    <li class="breadcrumbs-item">
+                        <a href="{% url 'core:index' %}">{% trans "Home" %}</a>
+                    </li>
+                    <li class="breadcrumbs-item breadcrumbs-item_current">
+                        <span>{% trans "Profile" %}</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    {% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}"
+             style="color: #155724;font-size: 22px;background-color: #d4edda;padding: 20px 40px;">{{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    <div class="Section Section_column Section_columnLeft">
+        <div class="wrap">
+            <div class="Section-column">
+                <div class="Section-columnSection">
+                    <header class="Section-header">
+                        <strong class="Section-title">{% trans "Navigation" %}</strong>
+                    </header>
+                    <div class="Section-columnContent">
+                        <div class="NavigateProfile">
+                            <ul class="menu menu_vt">
+                                <li class="menu-item">
+                                    <a class="menu-link" href="{% url 'account:personal_account' pk=profile.pk %}">
+                                        {% trans "Personal account" %}
+                                    </a>
+                                </li>
+                                <li class="menu-item">
+                                    <a class="menu-link" href="{% url 'account:profile' pk=profile.pk %}">
+                                        {% trans "Profile" %}
+                                    </a>
+                                </li>
+                                <li class="menu-item">
+                                    <a class="menu-link" href="{% url 'order:order_history' pk=profile.pk %}">
+                                        {% trans "Order history" %}
+                                    </a>
+                                </li>
+                                <li class="menu-item"><a class="menu-link" href="{% url 'product:viewed_products' %}">История просмотров</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="Section-content">
+                <div class="Profile">
+                    <form class="form Profile-form" method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <div class="row">
+                            <div class="row-block">
+                                <div class="form-group">
+                                    <label class="form-label" for="avatar">{% trans "Avatar" %}</label>
+                                    <div class="Profile-avatar">
+                                        {% if profile.avatar %}
+                                        <label class="Profile-fileLabel" for="avatar">
+                                            <img src="{{ profile.avatar.url }}" alt="avatar"
+                                                 style="width: 350px; height: 293px; object-fit: cover; display: block;"/>
+                                        </label>
+                                        {% else %}
+                                        <label class="Profile-fileLabel" for="avatar">
+                                            <img src="{% static 'frontend/assets/img/icons/upload.png' %}" alt="upload"/>
+                                        </label>
+                                        {% endif %}
+                                        <input class="Profile-file form-input" id="avatar" name="avatar" type="file"
+                                               data-validate="onlyImgAvatar" style="display:none;"/>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    {{ form.full_name.label_tag }}
+                                    {{ form.full_name }}
+                                    {% if form.full_name.errors %}
+                                    <div class="form-error">{{ form.full_name.errors.0 }}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="row-block">
+                                <div class="form-group">
+                                    {{ form.phone.label_tag }}
+                                    {{ form.phone }}
+                                    {% if form.phone.errors %}
+                                    <div class="form-error">{{ form.phone.errors.0 }}</div>
+                                    {% endif %}
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">{% trans "E-mail" %}</label>
+                                    <div class="form-input">
+                                        {{ profile.user.email }}
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    {{ form.password.label_tag }}
+                                    {{ form.password }}
+                                    {% if form.password.errors %}
+                                    <div class="form-error">{{ form.password.errors.0 }}</div>
+                                    {% endif %}
+                                </div>
+                                <div class="form-group">
+                                    {{ form.passwordReply.label_tag }}
+                                    {{ form.passwordReply }}
+                                    {% if form.passwordReply.errors %}
+                                    <div class="form-error">{{ form.passwordReply.errors.0 }}</div>
+                                    {% endif %}
+                                </div>
+                                <div class="form-group">
+                                    <div class="Profile-btn">
+                                        <button class="btn btn_success" type="submit">
+                                            {% trans "Save" %}
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="{% static 'frontend/assets/js/phone_mask.js' %}"></script>
+
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'frontend/assets/plg/range/ion.rangeSlider.min.js' %}"></script>
+    <script src="{% static 'frontend/assets/js/scripts.js' %}"></script>
+{% endblock %}

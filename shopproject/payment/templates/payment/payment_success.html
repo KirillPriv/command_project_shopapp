@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load static %}
+{% load i18n %}
+
+{% block content %}
+<div class="Middle Middle_top">
+    <div class="Section Section_column Section_columnRight">
+        <div class="wrap">
+            <div class="Section-content">
+                <div class="Order-block Order-block_OPEN">
+                    <header class="Section-header">
+                        <strong class="Section-title">Оплата прошла успешно!</strong>
+                    </header>
+                    <div class="Order-blockContent">
+                        <div class="Order-information">
+                            <div class="Order-informationIcon">
+                                <img src="{% static 'frontend/assets/img/icons/success.svg' %}" alt="success"/>
+                            </div>
+                            <div class="Order-informationText">
+                                <p>Ваш заказ <strong>#{{ order.id }}</strong> на сумму <strong>{{ order.total_price }} ₽</strong> успешно оплачен.</p>
+                            </div>
+                        </div>
+
+                        <div class="Order-footer">
+                            <a class="btn btn_muted" href="{% url 'core:index' %}">
+                                Вернуться на главную
+                            </a>
+                            <a class="btn btn_success" href="{% url 'order:order_detail' order.id %}">
+                                Посмотреть заказ
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'frontend/assets/plg/range/ion.rangeSlider.min.js' %}"></script>
+    <script src="{% static 'frontend/assets/js/scripts.js' %}"></script>
+{% endblock %}

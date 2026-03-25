@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block content %}
+<h2>{% trans "Category list" %}</h2>
+<ul>
+    {% for category in categories %}
+        <li>
+            <a href="{% url 'catalog:category_details' category.pk %}">{{ category.name }}</a>
+        </li>
+    {% empty %}
+        <li>{% trans "No categories yet" %}</li>
+    {% endfor %}
+</ul>
+
+<a href="{% url 'catalog:category_create' %}">{% trans "Add category" %}</a>
+{% endblock %}
+
+{% block extra_js %}
+    <!-- Перенесите специфичные для главной страницы скрипты -->
+    <script src="{% static 'frontend/assets/plg/CountDown/countdown.js' %}"></script>
+    <script src="{% static 'frontend/assets/plg/range/ion.rangeSlider.min.js' %}"></script>
+    <script src="{% static 'frontend/assets/plg/Slider/slick.min.js' %}"></script>
+    <script src="{% static 'frontend/assets/js/scripts.js' %}"></script>
+{% endblock %}

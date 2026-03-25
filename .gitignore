@@ -1,0 +1,61 @@
+# Django
+*.log
+*.pot
+*.pyc
+__pycache__/
+local_settings.py
+db.sqlite3
+media/
+
+# Virtual environment
+venv/
+env/
+.venv/
+ENV/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Static files at production (collectstatic)
+/staticfiles/
+
+# Environment variables
+.env
+.env.local
+.env*.local
+
+# Database backups
+*.dump
+*.backup
+
+# macOS
+.DS_Store
+
+# Node.js (если используется)
+node_modules/
+npm-debug.log*
+
+# Testing
+.coverage
+htmlcov/
+
+# PyCharm
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+
+# media
+shopproject/avatars/
+shopproject/category_images/
+shopproject/product_images/
+shopproject/shops/
+
+shopproject/celerybeat-schedule.db
+
+**/migrations/*.py
+!**/migrations/__init__.py

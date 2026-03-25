@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<h2>{% blocktrans %}Delete category "{{ category.name }}"?{% endblocktrans %}</h2>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">{% trans "Delete" %}</button>
+    <a href="{% url 'catalog:category_list' %}">{% trans "Cancel" %}</a>
+</form>
+{% endblock %}
+
+{% block extra_js %}
+    <!-- Перенесите специфичные для главной страницы скрипты -->
+    <script src="{% static 'frontend/assets/plg/CountDown/countdown.js' %}"></script>
+    <script src="{% static 'frontend/assets/plg/range/ion.rangeSlider.min.js' %}"></script>
+    <script src="{% static 'frontend/assets/plg/Slider/slick.min.js' %}"></script>
+    <script src="{% static 'frontend/assets/js/scripts.js' %}"></script>
+{% endblock %}

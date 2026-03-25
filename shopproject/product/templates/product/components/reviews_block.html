@@ -1,0 +1,124 @@
+{% load static %}
+{% load i18n %}
+<div id="review-block">
+    <header class="Section-header">
+        <h3 class="Section-title">{{ review_count }} {% trans "review(s)" %}</h3>
+    </header>
+
+    <div class="Comments" id="review-list">
+        {% for review in reviews %}
+            <div class="Comment">
+                <div class="Comment-column Comment-column_pict">
+                    <div class="Comment-avatar"></div>
+                </div>
+                <div class="Comment-column">
+                    <header class="Comment-header">
+                        <strong class="Comment-title">
+                            {{ review.user.profile.full_name|default:review.user.email }}<br>
+                            ({% trans "seller" %}:
+                            {{ review.product_price.seller.profile.shop_name|default:review.product_price.seller.profile.user.email }},
+                            {% trans "product" %}:
+                            {{ review.product_price.product.name }}
+                            )
+                        </strong>
+                        <span class="Comment-date">{{ review.created_at|date:"d.m.Y H:i" }}</span>
+                    </header>
+                    <div class="Comment-content">{{ review.text }}</div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    {% if show_load_more %}
+        <div>
+            <a href="#" class="btn btn_muted" id="load-more-btn"
+               data-offset="5"
+               data-url="{% url 'product:product_reviews_load' product.id %}">
+                {% trans "Show more" %}
+            </a>
+        </div>
+    {% endif %}
+
+    <header class="Section-header Section-header_product">
+        <h3 class="Section-title">{% trans "Add a review" %}</h3>
+    </header>
+
+    <div class="Tabs-addComment">
+        <form class="form" method="post">
+            {% csrf_token %}
+            {% if form.errors %}
+                <div class="form-errors">{{ form.errors }}</div>
+            {% endif %}
+
+            <div class="form-group">
+                <label for="{{ form.product_price.auto_id }}">{% trans "Choose product:" %}</label>
+                {{ form.product_price }}
+            </div>
+
+            <div class="form-group">
+                {{ form.text }}
+            </div>
+
+            <div class="form-group">
+                {{ form.rating }}
+            </div>
+
+            <div class="form-group">
+                <button class="btn btn_muted" type="submit">{% trans "Submit review" %}</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const btn = document.getElementById("load-more-btn");
+    const list = document.getElementById("review-list");
+
+    if (btn) {
+        let showingMore = false;
+        let originalContent = list.innerHTML;
+
+        btn.addEventListener("click", function (e) {
+            e.preventDefault();
+
+            // Если уже показаны, то скрыть:
+            if (showingMore) {
+                list.innerHTML = originalContent;
+                btn.textContent = gettext("Show more");
+                btn.dataset.offset = "5";
+                showingMore = false;
+                return;
+            }
+
+            const offset = parseInt(btn.dataset.offset);
+            const url = btn.dataset.url + `?offset=${offset}`;
+
+            fetch(url)
+                .then(res => res.json())
+                .then(data => {
+                    data.reviews.forEach(review => {
+                        list.innerHTML += `
+                            <div class="Comment">
+                                <div class="Comment-column Comment-column_pict"><div class="Comment-avatar"></div></div>
+                                <div class="Comment-column">
+                                    <header class="Comment-header">
+                                        <strong class="Comment-title">${review.user}</strong>
+                                        <span class="Comment-date">${review.date}</span>
+                                    </header>
+                                    <div class="Comment-content">${review.text}</div>
+                                </div>
+                            </div>`;
+                    });
+
+                    btn.dataset.offset = offset + 5;
+
+                    if (!data.has_more) {
+                        btn.textContent = gettext("Hide reviews");
+                        showingMore = true;
+                    }
+                });
+        });
+    }
+});
+</script>

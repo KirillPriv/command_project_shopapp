@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% load i18n %}
+
+{% block content %}
+<div class="SellerDashboard">
+
+    <div class="DashboardSection">
+        <h2 class="DashboardTitle">{% trans "My store" %}</h2>
+
+        <div class="ShopInfo">
+            {% if user.profile.shop_logo %}
+            <img src="{{ user.profile.shop_logo.url }}"
+                 alt="{{ user.profile.shop_name }}"
+                 class="ShopLogo">
+            {% endif %}
+            <div class="ShopDetails">
+                <h3>{{ user.profile.shop_name }}</h3>
+                <p>{{ user.profile.shop_description }}</p>
+                <a href="{% url 'account:profile' user.profile.pk %}" class="EditButton">
+                    {% trans "Edit profile" %}
+                </a>
+            </div>
+        </div>
+
+        <div class="DashboardSection">
+            <div class="ProductManagement">
+                <h3>{% trans "Product management" %}</h3>
+
+                <a href="{% url 'product:add_price' %}" class="AddButton">
+                    <svg>...</svg>
+                    {% trans "Add product for sale" %}
+                </a>
+
+                <h2 class="DashboardTitle">
+                    {% blocktrans with count=product_prices|length %}
+                        My products ({{ count }})
+                    {% endblocktrans %}
+                </h2>
+
+                <div class="ProductList">
+                    {% for price in product_prices %}
+                    <div class="ProductItem">
+                        <div class="ProductImage">
+                            {% if price.product.image %}
+                            <img src="{{ price.product.image.url }}" alt="{{ price.product.name }}">
+                            {% endif %}
+                        </div>
+
+                        <div class="ProductInfo">
+                            <h4>{{ price.product.name }}</h4>
+                            <div class="PriceInfo">
+                                <span>{% trans "Price" %}: {{ price.price }} ₽</span>
+                                <span>{% trans "Stock" %}: {{ price.stock }} {% trans "pcs." %}</span>
+                            </div>
+                            <div class="ProductActions">
+                                <a href="{% url 'product:edit_price' price.pk %}"
+                                   class="EditButton"
+                                   title="{% trans 'Edit price and stock' %}">
+                                    ✎ {% trans "Edit" %}
+                                </a>
+
+                                <form method="post"
+                                      action="{% url 'product:delete_price' price.pk %}">
+                                    {% csrf_token %}
+                                    <button type="submit"
+                                            class="DeleteButton"
+                                            onclick="return confirm('{% trans "Remove product from sale?" %}')">
+                                        ✕ {% trans "Delete" %}
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'frontend/assets/css/seller_dashboard.css' %}">
+{% endblock %}

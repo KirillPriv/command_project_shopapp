@@ -1,0 +1,935 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-06-12 17:54+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || "
+"(n%100>=11 && n%100<=14)? 2 : 3);\n"
+
+#: account/templates/account/account_detail.html:7
+#: account/templates/account/account_detail.html:24
+#: account/templates/account/profile.html:48
+msgid "Personal account"
+msgstr "Личный кабинет"
+
+#: account/templates/account/account_detail.html:17
+#: account/templates/account/profile.html:41
+msgid "Navigation"
+msgstr "Навигация"
+
+#: account/templates/account/account_detail.html:29
+#: account/templates/account/profile.html:7
+#: account/templates/account/profile.html:15
+#: account/templates/account/profile.html:21
+#: account/templates/account/profile.html:53 core/templates/footer.html:32
+#: core/templates/header.html:65
+msgid "Profile"
+msgstr "Профиль"
+
+#: account/templates/account/account_detail.html:34
+#: account/templates/account/profile.html:58
+msgid "Order history"
+msgstr "История заказов"
+
+#: account/templates/account/account_detail.html:57
+#: account/templates/account/seller_dashboard.html:22
+#, fuzzy
+#| msgid "Profile"
+msgid "Edit profile"
+msgstr "Редактировать профиль"
+
+#: account/templates/account/login.html:5
+#: account/templates/account/login.html:11
+#: account/templates/account/password_reset_form.html:40
+#: account/templates/account/register.html:44 core/templates/footer.html:44
+#: core/templates/header.html:77
+msgid "Login"
+msgstr "Вход"
+
+#: account/templates/account/login.html:16
+msgid "Invalid username or password."
+msgstr "Неверный логин или пароль."
+
+#: account/templates/account/login.html:22
+msgid "Login/E-mail"
+msgstr "Логин/E-mail"
+
+#: account/templates/account/login.html:28
+msgid "Log in"
+msgstr "Войти"
+
+#: account/templates/account/login.html:30
+msgid "Forgot password?"
+msgstr "Забыли пароль?"
+
+#: account/templates/account/login.html:31
+#: account/templates/account/register.html:41 core/templates/footer.html:45
+#: core/templates/header.html:78
+msgid "Register"
+msgstr "Регистрация"
+
+#: account/templates/account/password_reset_complete.html:5
+#: account/templates/account/password_reset_confirm.html:5
+#: account/templates/account/password_reset_done.html:5
+#: account/templates/account/password_reset_done.html:9
+msgid "Password reset"
+msgstr "Восстановление пароля"
+
+#: account/templates/account/password_reset_complete.html:11
+msgid "Password changed"
+msgstr "Пароль изменен"
+
+#: account/templates/account/password_reset_complete.html:14
+#, python-format
+msgid ""
+"\n"
+"        Congratulations! You have successfully changed your account "
+"password. Use it to\n"
+"        <a href=\"%(login_url)s\">log in</a>.\n"
+"    "
+msgstr ""
+"\n"
+"        Поздравляем! Вы успешно изменили пароль своего аккаунта.Используйте "
+"его для\n"
+"        <a href=\"%(login_url)s\">входа в систему</a>.\n"
+"    "
+
+#: account/templates/account/password_reset_confirm.html:11
+msgid "Password reset (2/2)"
+msgstr "Восстановление пароля (2/2)"
+
+#: account/templates/account/password_reset_confirm.html:12
+msgid "Choose a new password for your account"
+msgstr "Придумайте новый пароль для учетной записи"
+
+#: account/templates/account/password_reset_confirm.html:31
+#: account/templates/account/register.html:39 order/forms.py:25
+msgid "Password"
+msgstr "Пароль"
+
+#: account/templates/account/password_reset_confirm.html:34 order/forms.py:34
+msgid "Confirm password"
+msgstr "Подтвердите пароль"
+
+#: account/templates/account/password_reset_confirm.html:37
+msgid "Save password"
+msgstr "Сохранить пароль"
+
+#: account/templates/account/password_reset_done.html:11
+msgid ""
+"We’ve emailed you instructions for setting your password if an account "
+"exists with the email you entered. You should receive them shortly."
+msgstr ""
+"Мы отправили вам по электронной почте инструкции по установке пароля, если "
+"учетная запись с введенным вами адресом электронной почты существует. Вы "
+"должны получить их в ближайшее время."
+
+#: account/templates/account/password_reset_done.html:12
+msgid ""
+"If you don’t receive an email, please make sure you’ve entered the address "
+"you registered with, and check your spam folder."
+msgstr ""
+"Если вы не получили электронное письмо, убедитесь, что вы ввели адрес, "
+"указанный при регистрации, и проверьте папку со спамом."
+
+#: account/templates/account/password_reset_email.html:6
+#, python-format
+msgid ""
+"You received this email because you requested a password reset for your user "
+"account on %(site_name)s."
+msgstr ""
+"Вы получили это письмо, потому что запросили сброс пароля для своей учётной "
+"записи на сайте %(site_name)s."
+
+#: account/templates/account/password_reset_email.html:9
+msgid "Please go to the following page and choose a new password:"
+msgstr "Пожалуйста, перейдите по следующей ссылке и выберите новый пароль:"
+
+#: account/templates/account/password_reset_email.html:13
+#, python-format
+msgid "Your username, in case you forgot: %(user.get_username)s"
+msgstr "Ваше имя пользователя, если вы забыли: %(user.get_username)s"
+
+#: account/templates/account/password_reset_email.html:15
+msgid "Thank you for using our site!"
+msgstr "Спасибо, что пользуетесь нашим сайтом!"
+
+#: account/templates/account/password_reset_email.html:17
+#, python-format
+msgid "The %(site_name)s team"
+msgstr "Команда сайта %(site_name)s"
+
+#: account/templates/account/password_reset_form.html:6
+#: account/templates/account/password_reset_form.html:12
+msgid "Password recovery"
+msgstr "Восстановление пароля"
+
+#: account/templates/account/password_reset_form.html:13
+msgid ""
+"To reset your password, enter the email address associated with your account"
+msgstr ""
+"Чтобы сбросить пароль, введите адрес электронной почты, связанный с вашей "
+"учетной записью"
+
+#: account/templates/account/password_reset_form.html:34
+#: account/templates/account/profile.html:107
+#: account/templates/account/register.html:36
+msgid "E-mail"
+msgstr "E-mail"
+
+#: account/templates/account/password_reset_form.html:37
+msgid "Get verification code"
+msgstr "Получить код подтверждения"
+
+#: account/templates/account/profile.html:18 core/templates/footer.html:19
+#: core/templates/header.html:48
+msgid "Home"
+msgstr "Главная"
+
+#: account/templates/account/profile.html:73
+msgid "Avatar"
+msgstr "Аватар"
+
+#: account/templates/account/profile.html:129
+#: catalog/templates/catalog/category_form.html:16
+msgid "Save"
+msgstr "Сохранить"
+
+#: account/templates/account/register.html:6
+#: account/templates/account/register.html:12
+msgid "Registration"
+msgstr "Регистрация"
+
+#: account/templates/account/register.html:33 catalog/forms.py:29
+msgid "Name"
+msgstr "Имя"
+
+#: account/templates/account/seller_dashboard.html:10
+#: core/templates/footer.html:30 core/templates/header.html:63
+msgid "My store"
+msgstr "Мой магазин"
+
+#: account/templates/account/seller_dashboard.html:29
+msgid "Product management"
+msgstr "Управление товарами"
+
+#: account/templates/account/seller_dashboard.html:33
+msgid "Add product for sale"
+msgstr "Добавить товар на продажу"
+
+#: account/templates/account/seller_dashboard.html:37
+#, python-format
+msgid ""
+"\n"
+"                        My products (%(count)s)\n"
+"                    "
+msgstr ""
+"\n"
+"                        Мои товары (%(count)s)\n"
+"                    "
+
+#: account/templates/account/seller_dashboard.html:54
+msgid "Price"
+msgstr "Цене"
+
+#: account/templates/account/seller_dashboard.html:55
+msgid "Stock"
+msgstr "В наличии"
+
+#: account/templates/account/seller_dashboard.html:55
+msgid "pcs."
+msgstr "шт."
+
+#: account/templates/account/seller_dashboard.html:60
+msgid "Edit price and stock"
+msgstr "Редактировать цену и количество"
+
+#: account/templates/account/seller_dashboard.html:61
+#: catalog/templates/catalog/category_form.html:7
+msgid "Edit"
+msgstr "Редактировать"
+
+#: account/templates/account/seller_dashboard.html:69
+msgid "Remove product from sale?"
+msgstr "Убрать товар с продажи?"
+
+#: account/templates/account/seller_dashboard.html:70
+#: cart/templates/cart/cart.html:50
+#: catalog/templates/catalog/category_confirm_delete.html:8
+msgid "Delete"
+msgstr "Удалить"
+
+#: account/templates/account/seller_detail.html:11
+msgid "Shop logo"
+msgstr "Логотип магазина"
+
+#: account/templates/account/seller_detail.html:16
+msgid "Shop"
+msgstr "Магазин"
+
+#: account/templates/account/seller_detail.html:30
+#, python-format
+msgid ""
+"\n"
+"                        On the site since %(year)s\n"
+"                    "
+msgstr ""
+"\n"
+"                        На сайте с %(year)s года\n"
+"                    "
+
+#: account/templates/account/seller_detail.html:40
+msgid "About the shop"
+msgstr "О магазине"
+
+#: account/templates/account/seller_detail.html:47
+msgid "Seller's products"
+msgstr "Товары продавца"
+
+#: account/templates/account/seller_detail.html:59
+#: catalog/templates/catalog/catalog_list.html:105
+#: product/templates/product/components/comparison.html:24
+msgid "No image"
+msgstr "Нет изображения"
+
+#: account/templates/account/seller_detail.html:74
+#, python-format
+msgid ""
+"\n"
+"                            In stock: %(count)s pcs.\n"
+"                        "
+msgstr ""
+"\n"
+"                            В наличии: %(count)s шт.\n"
+"                        "
+
+#: account/templates/account/seller_detail.html:78
+msgid "Out of stock"
+msgstr "Нет в наличии"
+
+#: account/templates/account/seller_detail.html:88
+#: catalog/templates/catalog/catalog_list.html:121
+msgid "Add to cart"
+msgstr "Добавить в корзину"
+
+#: account/templates/account/seller_detail.html:96
+msgid "No products for sale yet"
+msgstr "Товары пока не добавлены"
+
+#: cart/templates/cart/cart.html:5
+msgid "Cart"
+msgstr "Корзина"
+
+#: cart/templates/cart/cart.html:21
+#: product/templates/product/components/product_details.html:12
+#: product/templates/product/components/viewed_products.html:22
+msgid "No image available"
+msgstr "Нет изображения"
+
+#: cart/templates/cart/cart.html:35
+#, python-format
+msgid ""
+"\n"
+"                                        Seller: %(seller_name)s\n"
+"                                    "
+msgstr ""
+"\n"
+"                                        Продавец: %(seller_name)s\n"
+"                                    "
+
+#: cart/templates/cart/cart.html:57
+msgid "Your cart is empty."
+msgstr "Ваша корзина пуста."
+
+#: cart/templates/cart/cart.html:61
+msgid "Total:"
+msgstr "Итого:"
+
+#: cart/templates/cart/cart.html:65
+msgid "Proceed to checkout"
+msgstr "Перейти к оформлению заказа"
+
+#: catalog/forms.py:30
+msgid "Search by product name or description."
+msgstr "Поиск по названию или описанию товара."
+
+#: catalog/forms.py:31
+msgid "Product name"
+msgstr "Наименование"
+
+#: catalog/forms.py:34
+msgid "Only in-stock products"
+msgstr "Только товары в наличии"
+
+#: catalog/forms.py:36
+msgid "With free shipping"
+msgstr "С бесплатной доставкой"
+
+#: catalog/forms.py:41 product/forms.py:55
+msgid "Brand"
+msgstr "Бренд:"
+
+#: catalog/forms.py:42
+msgid "Select one or more brands."
+msgstr "Выберите один или несколько брендов."
+
+#: catalog/forms.py:49
+#: product/templates/product/components/sellers_block.html:20
+msgid "Seller"
+msgstr "Продавец"
+
+#: catalog/forms.py:54
+msgid "Price from"
+msgstr "Цена от"
+
+#: catalog/forms.py:56
+msgid "Minimum price."
+msgstr "Минимальная цена."
+
+#: catalog/forms.py:61
+msgid "Price to"
+msgstr "Цена до"
+
+#: catalog/forms.py:63
+msgid "Maximum price."
+msgstr "Максимальная цена."
+
+#: catalog/forms.py:69 product/forms.py:53
+msgid "Category"
+msgstr "Категория"
+
+#: catalog/forms.py:70
+msgid "Choose a category."
+msgstr "Выберите категорию."
+
+#: catalog/templates/catalog/catalog_list.html:14
+#: catalog/templates/catalog/catalog_list.html:76
+msgid "Filter"
+msgstr "Фильтр"
+
+#: catalog/templates/catalog/catalog_list.html:28
+msgid "PRICE:"
+msgstr "ЦЕНА:"
+
+#: catalog/templates/catalog/catalog_list.html:51
+msgid "Brand:"
+msgstr "Бренд:"
+
+#: catalog/templates/catalog/catalog_list.html:57
+msgid "Seller:"
+msgstr "Продавец:"
+
+#: catalog/templates/catalog/catalog_list.html:70
+msgid "Category:"
+msgstr "Категория:"
+
+#: catalog/templates/catalog/catalog_list.html:87
+msgid "Sort by:"
+msgstr "Сортировать по:"
+
+#: catalog/templates/catalog/catalog_list.html:89
+msgid "Popularity ↑"
+msgstr "Популярности ↑"
+
+#: catalog/templates/catalog/catalog_list.html:90
+msgid "Price ↑"
+msgstr "Цене ↑"
+
+#: catalog/templates/catalog/catalog_list.html:91
+msgid "Price ↓"
+msgstr "Цене ↓"
+
+#: catalog/templates/catalog/catalog_list.html:92
+msgid "Reviews"
+msgstr "Отзывы"
+
+#: catalog/templates/catalog/catalog_list.html:93
+msgid "Newest ↓"
+msgstr "Новизне"
+
+#: catalog/templates/catalog/catalog_list.html:124
+msgid "Reviews:"
+msgstr "Отзывы:"
+
+#: catalog/templates/catalog/catalog_list.html:129
+msgid "No products available."
+msgstr "Нет доступных товаров."
+
+#: catalog/templates/catalog/catalog_list.html:139
+msgid "Previous"
+msgstr "Назад"
+
+#: catalog/templates/catalog/catalog_list.html:149
+#: order/templates/order/checkout_step.html:20
+msgid "Next"
+msgstr "Далее"
+
+#: catalog/templates/catalog/category_confirm_delete.html:5
+#, python-format
+msgid "Delete category \"%(category.name)s\"?"
+msgstr "Удалить категорию \"%(category.name)s\"?"
+
+#: catalog/templates/catalog/category_confirm_delete.html:9
+#: product/templates/product/components/price_form.html:31
+msgid "Cancel"
+msgstr "Отмена"
+
+#: catalog/templates/catalog/category_details.html:6
+#, python-format
+msgid "Category №%(category.pk)s"
+msgstr "Категория №%(category.pk)s"
+
+#: catalog/templates/catalog/category_details.html:12 product/forms.py:50
+#: product/templates/product/components/product_details.html:87
+msgid "Description"
+msgstr "Описание"
+
+#: catalog/templates/catalog/category_details.html:13
+msgid "Is active"
+msgstr "Активна"
+
+#: catalog/templates/catalog/category_details.html:14 product/forms.py:56
+msgid "Image"
+msgstr "Изображение"
+
+#: catalog/templates/catalog/category_form.html:9
+msgid "Create"
+msgstr "Создать"
+
+#: catalog/templates/catalog/category_form.html:11
+msgid "category"
+msgstr "категорию"
+
+#: catalog/templates/catalog/category_list.html:6
+msgid "Category list"
+msgstr "Список категорий"
+
+#: catalog/templates/catalog/category_list.html:13
+msgid "No categories yet"
+msgstr "Категорий пока нет"
+
+#: catalog/templates/catalog/category_list.html:17
+msgid "Add category"
+msgstr "Добавить категорию"
+
+#: core/templates/footer.html:10
+msgid "Megano"
+msgstr "Megano"
+
+#: core/templates/footer.html:16
+msgid "NAVIGATION"
+msgstr "НАВИГАЦИЯ"
+
+#: core/templates/footer.html:22 core/templates/header.html:49
+msgid "Catalog"
+msgstr "Каталог"
+
+#: core/templates/footer.html:25 core/templates/header.html:50
+msgid "Comparison"
+msgstr "Сравнение"
+
+#: core/templates/footer.html:42 core/templates/header.html:75
+msgid "Logout"
+msgstr "Выход"
+
+#: core/templates/footer.html:53
+msgid "CONTACTS"
+msgstr "КОНТАКТЫ"
+
+#: core/templates/header.html:49
+msgid "Discounts"
+msgstr "Скидки"
+
+#: core/templates/header.html:58
+msgid "User"
+msgstr "Пользователь"
+
+#: core/templates/header.html:83
+msgid "cart"
+msgstr "корзина"
+
+#: core/templates/header.html:90
+msgid "Show navigation"
+msgstr "Показать навигацию"
+
+#: core/templates/header.html:106 core/templates/header.html:108
+msgid "All categories"
+msgstr "Все категории"
+
+#: core/templates/header.html:122 core/templates/header.html:130
+msgid "search"
+msgstr "поиск"
+
+#: core/templates/header.html:128
+msgid "Search products..."
+msgstr "Поиск по товарам..."
+
+#: core/templates/header.html:130
+msgid "Search"
+msgstr "Поиск"
+
+#: core/templates/index.html:16
+msgid "Banner"
+msgstr "Баннер"
+
+#: core/templates/index.html:60
+msgid "LIMITED OFFERS"
+msgstr "ОГРАНИЧЕННЫЕ ПРЕДЛОЖЕНИЯ"
+
+#: core/templates/index.html:105
+msgid "Popular Products"
+msgstr "Популярные товары"
+
+#: core/templates/index.html:230
+msgid "Limited edition"
+msgstr "Ограниченная серия"
+
+#: order/forms.py:17
+msgid "Full name"
+msgstr "ФИО"
+
+#: order/forms.py:19
+msgid "Phone"
+msgstr "Телефон"
+
+#: order/forms.py:23
+msgid "Email"
+msgstr "E-mail"
+
+#: order/forms.py:28
+msgid "You can change the password here"
+msgstr "Тут можно изменить пароль"
+
+#: order/forms.py:37
+msgid "Repeat password"
+msgstr "Сохранить пароль"
+
+#: order/forms.py:58
+msgid "Enter the phone number in the format +7 (XXX) XXX-XX-XX"
+msgstr "Введите номер в формате +7 (XXX) XXX-XX-XX"
+
+#: order/forms.py:72
+msgid "A user with this email is already registered. Please log in."
+msgstr "Пользователь с таким email уже зарегистрирован. Войдите в аккаунт."
+
+#: order/forms.py:76
+msgid "Please enter and confirm your password."
+msgstr "Введите пароль и его подтверждение."
+
+#: order/forms.py:79
+msgid "Passwords do not match."
+msgstr "Пароли не совпадают."
+
+#: order/forms.py:91
+msgid "Delivery method"
+msgstr "Способ доставки"
+
+#: order/forms.py:96
+msgid "City"
+msgstr "Город"
+
+#: order/forms.py:99
+msgid "e.g., Moscow"
+msgstr "Например, Москва"
+
+#: order/forms.py:104
+msgid "Address"
+msgstr "Адрес"
+
+#: order/forms.py:108
+msgid "Street, house, apartment"
+msgstr "Улица, дом, квартира"
+
+#: order/forms.py:130
+msgid "Pay by card online"
+msgstr "Онлайн картой"
+
+#: order/forms.py:131
+msgid "Pay online from a random account"
+msgstr "Онлайн со случайного чужого счета"
+
+#: order/forms.py:135
+msgid "Payment method"
+msgstr "Способ оплаты"
+
+#: order/templates/order/checkout_step.html:6
+#, python-format
+msgid ""
+"\n"
+"      Checkout step: %(step)s\n"
+"    "
+msgstr ""
+"\n"
+"      Шаг оформления заказа: %(step)s\n"
+"    "
+
+#: order/templates/order/checkout_step.html:17
+msgid "Back"
+msgstr "Назад"
+
+#: payment/templates/payment/payment_stub.html:6
+msgid "Order Payment"
+msgstr "Оплата заказа"
+
+#: payment/templates/payment/payment_stub.html:7
+#, python-format
+msgid "Your order <strong>#%(order_id)s</strong> has been successfully placed!"
+msgstr "Ваш заказ <strong>#%(order_id)s</strong> успешно оформлен!"
+
+#: payment/templates/payment/payment_stub.html:8
+#, python-format
+msgid "Amount to pay: <strong>%(total)s ₽</strong>"
+msgstr "Сумма к оплате: <strong>%(total)s ₽</strong>"
+
+#: payment/templates/payment/payment_stub.html:12
+msgid "Pay (placeholder)"
+msgstr "Оплатить (заглушка)"
+
+#: payment/templates/payment/payment_success.html:6
+msgid "Thank you for your payment!"
+msgstr "Спасибо за оплату!"
+
+#: payment/templates/payment/payment_success.html:7
+msgid ""
+"Your order has been successfully paid. We will contact you shortly to "
+"confirm."
+msgstr "Ваш заказ успешно оплачен. Мы скоро свяжемся с вами для подтверждения."
+
+#: payment/templates/payment/payment_success.html:8
+msgid "Return to Home"
+msgstr "Вернуться на главную"
+
+#: product/forms.py:19
+msgid "Review"
+msgstr "Отзыв"
+
+#: product/forms.py:26
+msgid "Rating (1–5)"
+msgstr "Оценка (1–5)"
+
+#: product/forms.py:47
+msgid "Fill in only if the product is not in the database"
+msgstr "Заполните только если товара нет в базе"
+
+#: product/forms.py:69
+msgid "--- Create new product ---"
+msgstr "--- Создать новый товар ---"
+
+#: product/forms.py:87
+msgid "Select an existing product or provide data for a new one."
+msgstr "Выберите существующий товар или укажите данные для нового"
+
+#: product/forms.py:91
+msgid ""
+"You cannot select an existing product and create a new one at the same time."
+msgstr "Нельзя одновременно выбирать существующий товар и создавать новый"
+
+#: product/templates/product/components/comparison.html:10
+msgid "Not enough data for comparison."
+msgstr "Недостаточно данных для сравнения."
+
+#: product/templates/product/components/comparison.html:35
+#: product/templates/product/components/product_details.html:25
+msgid "Price not specified"
+msgstr "Цена не указана"
+
+#: product/templates/product/components/comparison.html:44
+msgid "Products have no common attributes."
+msgstr "Товары не имеют общих характеристик."
+
+#: product/templates/product/components/comparison.html:46
+msgid "All selected products have identical attributes."
+msgstr "У выбранных товаров все характеристики совпадают."
+
+#: product/templates/product/components/comparison.html:48
+msgid "Features:"
+msgstr "Характеристики:"
+
+#: product/templates/product/components/comparison.html:68
+msgid "Remove from comparison"
+msgstr "Убрать из сравнения"
+
+#: product/templates/product/components/comparison.html:72
+#: product/templates/product/components/comparison.html:73
+#: product/templates/product/components/product_details.html:53
+#: product/templates/product/components/product_details.html:54
+msgid "Buy"
+msgstr "Купить"
+
+#: product/templates/product/components/comparison.html:81
+#: product/templates/product/components/viewed_products.html:37
+msgid "Number of products to display:"
+msgstr "Количество товаров для отображения:"
+
+#: product/templates/product/components/comparison.html:85
+msgid "Only differing features"
+msgstr "Только различающиеся характеристики"
+
+#: product/templates/product/components/comparison.html:87
+#: product/templates/product/components/viewed_products.html:39
+msgid "Apply"
+msgstr "Применить"
+
+#: product/templates/product/components/price_form.html:13
+#, python-format
+msgid "Editing price for %(name)s"
+msgstr "Редактирование цены для %(name)s"
+
+#: product/templates/product/components/price_form.html:15
+msgid "Add new product for sale"
+msgstr "Добавление нового товара в продажу"
+
+#: product/templates/product/components/price_form.html:25
+msgid "Save changes"
+msgstr "Сохранить изменения"
+
+#: product/templates/product/components/price_form.html:27
+msgid "Add product"
+msgstr "Добавить товар"
+
+#: product/templates/product/components/product_details.html:45
+msgid "in stock"
+msgstr "в наличии"
+
+#: product/templates/product/components/product_details.html:63
+msgid "Congratulations!"
+msgstr "Поздравляем!"
+
+#: product/templates/product/components/product_details.html:64
+msgid "Close modal window"
+msgstr "Закрыть модальное окно"
+
+#: product/templates/product/components/product_details.html:67
+msgid "The product has been successfully added to the cart!"
+msgstr "Товар успешно добавлен в корзину!"
+
+#: product/templates/product/components/product_details.html:76
+msgid "Add to comparison"
+msgstr "Добавить в сравнение"
+
+#: product/templates/product/components/product_details.html:90
+#: product/templates/product/components/product_details.html:120
+msgid "Specifications"
+msgstr "Характеристики"
+
+#: product/templates/product/components/product_details.html:93
+msgid "Sellers"
+msgstr "Продавцы"
+
+#: product/templates/product/components/product_details.html:96
+#, python-format
+msgid "Reviews (%(review_count)s)"
+msgstr "Отзывы (%(review_count)s)"
+
+#: product/templates/product/components/product_details.html:106
+msgid "Feature"
+msgstr "Характеристика"
+
+#: product/templates/product/components/product_details.html:107
+msgid "Value"
+msgstr "Значение"
+
+#: product/templates/product/components/product_details.html:112
+msgid "Type"
+msgstr "Тип"
+
+#: product/templates/product/components/product_details.html:135
+msgid "No specifications provided."
+msgstr "Характеристики не указаны."
+
+#: product/templates/product/components/product_details.html:150
+#, python-format
+msgid ""
+"\n"
+"                        To leave a review, please <a href=\"%(url)s?"
+"next=%(request.path)s\">log in</a>.\n"
+"                        "
+msgstr ""
+"\n"
+"                        Чтобы оставить отзыв, пожалуйста, <a href=\"%(url)s?"
+"next=%(request.path)s\">войдите в систему</a>.\n"
+"                        "
+
+#: product/templates/product/components/reviews_block.html:5
+msgid "review(s)"
+msgstr "отзыв(ов)"
+
+#: product/templates/product/components/reviews_block.html:18
+#, fuzzy
+#| msgid "Seller"
+msgid "seller"
+msgstr "продавец"
+
+#: product/templates/product/components/reviews_block.html:20
+msgid "product"
+msgstr "товар"
+
+#: product/templates/product/components/reviews_block.html:37
+msgid "Show more"
+msgstr "Показать ещё"
+
+#: product/templates/product/components/reviews_block.html:43
+msgid "Add a review"
+msgstr "Добавить отзыв"
+
+#: product/templates/product/components/reviews_block.html:54
+msgid "Choose product:"
+msgstr "Выберите продукт:"
+
+#: product/templates/product/components/reviews_block.html:67
+msgid "Submit review"
+msgstr "Отправить отзыв"
+
+#: product/templates/product/components/sellers_block.html:23
+msgid "Not currently for sale"
+msgstr "Пока не продаётся"
+
+#: product/templates/product/components/sellers_block.html:28
+msgid "Price:"
+msgstr "Цена:"
+
+#: product/templates/product/components/sellers_block.html:34
+msgid "In stock:"
+msgstr "В наличии:"
+
+#: product/templates/product/components/sellers_block.html:35
+msgid "pcs"
+msgstr "шт."
+
+#: product/templates/product/components/sellers_block.html:43
+msgid "This product is currently not available from any sellers."
+msgstr "Данный товар отсутствует у продавцов."
+
+#: product/templates/product/components/viewed_products.html:8
+msgid "No viewed products."
+msgstr "Нет просмотренных продуктов."
+
+#: product/templates/product/components/viewed_products.html:30
+msgid "Remove"
+msgstr "Удалить"
+
+#: shopproject/settings/components/i18n.py:13
+msgid "English"
+msgstr "Английский"
+
+#: shopproject/settings/components/i18n.py:14
+msgid "Russian"
+msgstr "Русский"
+
+#~| msgid "Add new product for sale"
+#~ msgid "New product name"
+#~ msgstr "Название нового товара"

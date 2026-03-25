@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+{% block content %}
+<div class="wrap">
+    {% if not_enough_products %}
+    <div style="height: 200px;"></div>
+    <p align="center">{% trans "No viewed products." %}</p>
+    <div style="height: 200px;"></div>
+    {% else %}
+    <div class="Product">
+        <div class="ProductCard">
+            {% for product in products %}
+            <div class="ProductCard-desc">
+                <div class="ProductCard-header">
+                    <h2 class="ProductCard-title" ><a href="{% url 'product:product_detail_view' pk=product.product.pk %}">{{ product.product.name }}</a></h2>
+                    <div class="ProductCard-look">
+                        <div class="ProductCard-photo">
+                            {% if product.product.image %}
+                            <img src="{{ product.product.image.url }}" alt="{{ product.product.name }}" height="300"/>
+                            {% else %}
+                            <img src="{% static 'assets/img/no_image.png' %}" alt="{% trans 'No image available' %}"/>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                <div class="ProductCard-footer">
+                    <form action="{% url 'product:remove_viewed_product' product.product_id %}" method="post">
+                        {% csrf_token %}
+                        <button type="submit" class="remove-button">{% trans "Remove" %}</button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <form method="get">
+            <label for="limit">{% trans "Number of products to display:" %}</label>
+            <input type="number" id="limit" name="limit" value="{{ request.GET.limit|default:20 }}" min="1">
+            <button type="submit">{% trans "Apply" %}</button>
+        </form>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'frontend/assets/plg/range/ion.rangeSlider.min.js' %}"></script>
+    <script src="{% static 'frontend/assets/js/scripts.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="wrap">
+  <div class="container">
+    <div class="Section">
+      <header class="Section-header">
+        <h2 class="Section-title">Настройки сайта</h2>
+      </header>
+
+      {% if messages %}
+        <ul class="messages">
+          {% for message in messages %}
+            <li class="{{ message.tags }}">{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+
+      <!-- Форма настроек -->
+      <form method="post">
+        {% csrf_token %}
+        <!-- Убрать form.management_form -->
+        <div class="form-container">
+          {% for field in form %}
+            <div class="form-group">
+              <label class="form-label" for="{{ field.id_for_label }}">
+                {{ field.label }}
+              </label>
+              {{ field }}
+              {% if field.help_text %}
+                <small class="form-help">{{ field.help_text }}</small>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+        <button type="submit" class="btn btn_success mt-3">Сохранить</button>
+      </form>
+
+      <!-- Форма сброса кеша -->
+      <form method="post" class="mt-4">
+        {% csrf_token %}
+        <input type="hidden" name="reset_cache" value="1">
+        <button type="submit" class="btn btn_warning">Очистить весь кэш</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

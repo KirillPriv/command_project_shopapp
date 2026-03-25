@@ -1,0 +1,933 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-06-12 18:21+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n==1 ? 0 : (n%10>=2 && n%10<=4) && "
+"(n%100<12 || n%100>14) ? 1 : n!=1 && (n%10>=0 && n%10<=1) || (n%10>=5 && "
+"n%10<=9) || (n%100>=12 && n%100<=14) ? 2 : 3);\n"
+
+#: account/templates/account/account_detail.html:7
+#: account/templates/account/account_detail.html:24
+#: account/templates/account/profile.html:48
+msgid "Personal account"
+msgstr "Moje konto"
+
+#: account/templates/account/account_detail.html:17
+#: account/templates/account/profile.html:41
+msgid "Navigation"
+msgstr "Nawigacja"
+
+#: account/templates/account/account_detail.html:29
+#: account/templates/account/profile.html:7
+#: account/templates/account/profile.html:15
+#: account/templates/account/profile.html:21
+#: account/templates/account/profile.html:53 core/templates/footer.html:32
+#: core/templates/header.html:65
+msgid "Profile"
+msgstr "Profil"
+
+#: account/templates/account/account_detail.html:34
+#: account/templates/account/profile.html:58
+msgid "Order history"
+msgstr "Historia zamówień"
+
+#: account/templates/account/account_detail.html:57
+#: account/templates/account/seller_dashboard.html:22
+msgid "Edit profile"
+msgstr "Edytuj profil"
+
+#: account/templates/account/login.html:5
+#: account/templates/account/login.html:11
+#: account/templates/account/password_reset_form.html:40
+#: account/templates/account/register.html:44 core/templates/footer.html:44
+#: core/templates/header.html:77
+msgid "Login"
+msgstr "Zaloguj się"
+
+#: account/templates/account/login.html:16
+msgid "Invalid username or password."
+msgstr "Nieprawidłowa nazwa użytkownika lub hasło."
+
+#: account/templates/account/login.html:22
+msgid "Login/E-mail"
+msgstr "Login/E-mail"
+
+#: account/templates/account/login.html:28
+msgid "Log in"
+msgstr "Zaloguj się"
+
+#: account/templates/account/login.html:30
+msgid "Forgot password?"
+msgstr "Zapomniałeś hasła?"
+
+#: account/templates/account/login.html:31
+#: account/templates/account/register.html:41 core/templates/footer.html:45
+#: core/templates/header.html:78
+msgid "Register"
+msgstr "Zarejestruj się"
+
+#: account/templates/account/password_reset_complete.html:5
+#: account/templates/account/password_reset_confirm.html:5
+#: account/templates/account/password_reset_done.html:5
+#: account/templates/account/password_reset_done.html:9
+msgid "Password reset"
+msgstr "Resetowanie hasła"
+
+#: account/templates/account/password_reset_complete.html:11
+msgid "Password changed"
+msgstr "Hasło zostało zmienione"
+
+#: account/templates/account/password_reset_complete.html:14
+#, python-format
+msgid ""
+"\n"
+"        Congratulations! You have successfully changed your account "
+"password. Use it to\n"
+"        <a href=\"%(login_url)s\">log in</a>.\n"
+"    \n"
+msgstr ""
+"\n"
+"        Gratulacje! Pomyślnie zmieniłeś hasło do swojego konta. Użyj go, "
+"aby\n"
+"        <a href=\"%(login_url)s\">zalogować się</a>.\n"
+"    \n"
+
+
+#: account/templates/account/password_reset_confirm.html:11
+msgid "Password reset (2/2)"
+msgstr "Resetowanie hasła (2/2)"
+
+#: account/templates/account/password_reset_confirm.html:12
+msgid "Choose a new password for your account"
+msgstr "Wybierz nowe hasło dla swojego konta"
+
+#: account/templates/account/password_reset_confirm.html:31
+#: account/templates/account/register.html:39 order/forms.py:26
+msgid "Password"
+msgstr "Hasło"
+
+#: account/templates/account/password_reset_confirm.html:34 order/forms.py:35
+msgid "Confirm password"
+msgstr "Potwierdź hasło"
+
+#: account/templates/account/password_reset_confirm.html:37
+msgid "Save password"
+msgstr "Zapisz hasło"
+
+#: account/templates/account/password_reset_done.html:11
+msgid ""
+"We’ve emailed you instructions for setting your password if an account "
+"exists with the email you entered. You should receive them shortly."
+msgstr ""
+"Wysłaliśmy Ci instrukcje dotyczące ustawienia nowego hasła, jeśli konto z "
+"tym adresem e-mail istnieje. Powinieneś je wkrótce otrzymać."
+
+#: account/templates/account/password_reset_done.html:12
+msgid ""
+"If you don’t receive an email, please make sure you’ve entered the address "
+"you registered with, and check your spam folder."
+msgstr ""
+"Jeśli nie otrzymasz wiadomości e-mail, upewnij się, że podałeś adres, "
+"którego użyłeś podczas rejestracji, i sprawdź folder ze spamem."
+
+#: account/templates/account/password_reset_email.html:6
+#, python-format
+msgid ""
+"You received this email because you requested a password reset for your user "
+"account on %(site_name)s."
+msgstr ""
+"Otrzymałeś tę wiadomość, ponieważ zażądano resetowania hasła do Twojego "
+"konta na stronie %(site_name)s."
+
+#: account/templates/account/password_reset_email.html:9
+msgid "Please go to the following page and choose a new password:"
+msgstr "Przejdź do poniższej strony i wybierz nowe hasło:"
+
+#: account/templates/account/password_reset_email.html:13
+#, python-format
+msgid "Your username, in case you forgot: %(user.get_username)s"
+msgstr "Twoja nazwa użytkownika, jeśli zapomniałeś: %(user.get_username)s"
+
+#: account/templates/account/password_reset_email.html:15
+msgid "Thank you for using our site!"
+msgstr "Dziękujemy za korzystanie z naszej strony!"
+
+#: account/templates/account/password_reset_email.html:17
+#, python-format
+msgid "The %(site_name)s team"
+msgstr "Zespół %(site_name)s"
+
+#: account/templates/account/password_reset_form.html:6
+#: account/templates/account/password_reset_form.html:12
+msgid "Password recovery"
+msgstr "Odzyskiwanie hasła"
+
+#: account/templates/account/password_reset_form.html:13
+msgid ""
+"To reset your password, enter the email address associated with your account"
+msgstr "Aby zresetować hasło, wpisz adres e-mail powiązany z Twoim kontem"
+
+#: account/templates/account/password_reset_form.html:34
+#: account/templates/account/profile.html:107
+#: account/templates/account/register.html:36
+msgid "E-mail"
+msgstr "E-mail"
+
+#: account/templates/account/password_reset_form.html:37
+msgid "Get verification code"
+msgstr "Pobierz kod weryfikacyjny"
+
+#: account/templates/account/profile.html:18 core/templates/footer.html:19
+#: core/templates/header.html:48
+msgid "Home"
+msgstr "Strona główna"
+
+#: account/templates/account/profile.html:73
+msgid "Avatar"
+msgstr "Awatar"
+
+#: account/templates/account/profile.html:129
+#: catalog/templates/catalog/category_form.html:16
+msgid "Save"
+msgstr "Zapisz"
+
+#: account/templates/account/register.html:6
+#: account/templates/account/register.html:12
+msgid "Registration"
+msgstr "Rejestracja"
+
+#: account/templates/account/register.html:33 catalog/forms.py:30
+msgid "Name"
+msgstr "Imię i nazwisko"
+
+#: account/templates/account/seller_dashboard.html:10
+#: core/templates/footer.html:30 core/templates/header.html:63
+msgid "My store"
+msgstr "Mój sklep"
+
+#: account/templates/account/seller_dashboard.html:29
+msgid "Product management"
+msgstr "Zarządzanie produktami"
+
+#: account/templates/account/seller_dashboard.html:33
+msgid "Add product for sale"
+msgstr "Dodaj produkt na sprzedaż"
+
+#: account/templates/account/seller_dashboard.html:37
+#, python-format
+msgid ""
+"\n"
+"                        My products (%(count)s)\n"
+"                    "
+msgstr ""
+"\n"
+"                        Moje produkty (%(count)s)\n"
+"                    "
+
+#: account/templates/account/seller_dashboard.html:54
+msgid "Price"
+msgstr "Cena"
+
+#: account/templates/account/seller_dashboard.html:55
+msgid "Stock"
+msgstr "Stan magazynowy"
+
+#: account/templates/account/seller_dashboard.html:55
+msgid "pcs."
+msgstr "szt."
+
+#: account/templates/account/seller_dashboard.html:60
+msgid "Edit price and stock"
+msgstr "Edytuj cenę i stan magazynowy"
+
+#: account/templates/account/seller_dashboard.html:61
+#: catalog/templates/catalog/category_form.html:7
+msgid "Edit"
+msgstr "Edytuj"
+
+#: account/templates/account/seller_dashboard.html:69
+msgid "Remove product from sale?"
+msgstr "Usunąć produkt ze sprzedaży?"
+
+#: account/templates/account/seller_dashboard.html:70
+#: cart/templates/cart/cart.html:50
+#: catalog/templates/catalog/category_confirm_delete.html:8
+msgid "Delete"
+msgstr "Usuń"
+
+#: account/templates/account/seller_detail.html:11
+msgid "Shop logo"
+msgstr "Logo sklepu"
+
+#: account/templates/account/seller_detail.html:16
+msgid "Shop"
+msgstr "Sklep"
+
+#: account/templates/account/seller_detail.html:30
+#, python-format
+msgid ""
+"\n"
+"                        On the site since %(year)s\n"
+"                    "
+msgstr ""
+"\n"
+"                        Na stronie od %(year)s\n"
+"                    "
+
+#: account/templates/account/seller_detail.html:40
+msgid "About the shop"
+msgstr "O sklepie"
+
+#: account/templates/account/seller_detail.html:47
+msgid "Seller's products"
+msgstr "Produkty sprzedawcy"
+
+#: account/templates/account/seller_detail.html:59
+#: catalog/templates/catalog/catalog_list.html:105
+#: product/templates/product/components/comparison.html:24
+msgid "No image"
+msgstr "Brak zdjęcia"
+
+#: account/templates/account/seller_detail.html:74
+#, python-format
+msgid ""
+"\n"
+"                            In stock: %(count)s pcs.\n"
+"                        "
+msgstr ""
+"\n"
+"                            Dostępne: %(count)s szt.\n"
+"                        "
+
+#: account/templates/account/seller_detail.html:78
+msgid "Out of stock"
+msgstr "Brak w magazynie"
+
+#: account/templates/account/seller_detail.html:88
+#: catalog/templates/catalog/catalog_list.html:121
+msgid "Add to cart"
+msgstr "Dodaj do koszyka"
+
+#: account/templates/account/seller_detail.html:96
+msgid "No products for sale yet"
+msgstr "Brak produktów na sprzedaż"
+
+#: cart/templates/cart/cart.html:5
+msgid "Cart"
+msgstr "Koszyk"
+
+#: cart/templates/cart/cart.html:21
+#: product/templates/product/components/product_details.html:12
+#: product/templates/product/components/viewed_products.html:22
+msgid "No image available"
+msgstr "Brak dostępnego obrazu"
+
+#: cart/templates/cart/cart.html:35
+#, python-format
+msgid ""
+"\n"
+"                                        Seller: %(seller_name)s\n"
+"                                    "
+msgstr ""
+"\n"
+"                                        Sprzedawca: %(seller_name)s\n"
+"                                    "
+
+#: cart/templates/cart/cart.html:57
+msgid "Your cart is empty."
+msgstr "Twój koszyk jest pusty."
+
+#: cart/templates/cart/cart.html:61
+msgid "Total:"
+msgstr "Razem:"
+
+#: cart/templates/cart/cart.html:65
+msgid "Proceed to checkout"
+msgstr "Przejdź do kasy"
+
+#: catalog/forms.py:31
+msgid "Search by product name or description."
+msgstr "Wyszukaj po nazwie lub opisie produktu."
+
+#: catalog/forms.py:32
+msgid "Product name"
+msgstr "Nazwa produktu"
+
+#: catalog/forms.py:35
+msgid "Only in-stock products"
+msgstr "Tylko produkty dostępne w magazynie"
+
+#: catalog/forms.py:37
+msgid "With free shipping"
+msgstr "Z darmową dostawą"
+
+#: catalog/forms.py:42 product/forms.py:55
+msgid "Brand"
+msgstr "Marka"
+
+#: catalog/forms.py:43
+msgid "Select one or more brands."
+msgstr "Wybierz jedną lub więcej marek."
+
+#: catalog/forms.py:50
+#: product/templates/product/components/sellers_block.html:20
+msgid "Seller"
+msgstr "Sprzedawca"
+
+#: catalog/forms.py:55
+msgid "Price from"
+msgstr "Cena od"
+
+#: catalog/forms.py:57
+msgid "Minimum price."
+msgstr "Cena minimalna."
+
+#: catalog/forms.py:62
+msgid "Price to"
+msgstr "Cena do"
+
+#: catalog/forms.py:64
+msgid "Maximum price."
+msgstr "Cena maksymalna."
+
+#: catalog/forms.py:70 product/forms.py:53
+msgid "Category"
+msgstr "Kategoria"
+
+#: catalog/forms.py:71
+msgid "Choose a category."
+msgstr "Wybierz kategorię."
+
+#: catalog/templates/catalog/catalog_list.html:14
+#: catalog/templates/catalog/catalog_list.html:76
+msgid "Filter"
+msgstr "Filtry"
+
+#: catalog/templates/catalog/catalog_list.html:28
+msgid "PRICE:"
+msgstr "CENA:"
+
+#: catalog/templates/catalog/catalog_list.html:51
+msgid "Brand:"
+msgstr "Marka:"
+
+#: catalog/templates/catalog/catalog_list.html:57
+msgid "Seller:"
+msgstr "Sprzedawca:"
+
+#: catalog/templates/catalog/catalog_list.html:70
+msgid "Category:"
+msgstr "Kategoria:"
+
+
+#: catalog/templates/catalog/catalog_list.html:87
+msgid "Sort by:"
+msgstr "Sortuj według:"
+
+#: catalog/templates/catalog/catalog_list.html:89
+msgid "Popularity ↑"
+msgstr "Popularność ↑"
+
+#: catalog/templates/catalog/catalog_list.html:90
+msgid "Price ↑"
+msgstr "Cena ↑"
+
+#: catalog/templates/catalog/catalog_list.html:91
+msgid "Price ↓"
+msgstr "Cena ↓"
+
+#: catalog/templates/catalog/catalog_list.html:92
+msgid "Reviews"
+msgstr "Recenzje"
+
+#: catalog/templates/catalog/catalog_list.html:93
+msgid "Newest ↓"
+msgstr "Najnowsze ↓"
+
+#: catalog/templates/catalog/catalog_list.html:124
+msgid "Reviews:"
+msgstr "Recenzje:"
+
+#: catalog/templates/catalog/catalog_list.html:129
+msgid "No products available."
+msgstr "Brak dostępnych produktów."
+
+#: catalog/templates/catalog/catalog_list.html:139
+msgid "Previous"
+msgstr "Poprzednia"
+
+#: catalog/templates/catalog/catalog_list.html:149
+#: order/templates/order/checkout_step.html:20
+msgid "Next"
+msgstr "Następna"
+
+#: catalog/templates/catalog/category_confirm_delete.html:5
+#, python-format
+msgid "Delete category \"%(category.name)s\"?"
+msgstr "Usunąć kategorię „%(category.name)s”?"
+
+#: catalog/templates/catalog/category_confirm_delete.html:9
+#: product/templates/product/components/price_form.html:31
+msgid "Cancel"
+msgstr "Anuluj"
+
+#: catalog/templates/catalog/category_details.html:6
+#, python-format
+msgid "Category №%(category.pk)s"
+msgstr "Kategoria nr %(category.pk)s"
+
+#: catalog/templates/catalog/category_details.html:12
+#: product/forms.py:50
+#: product/templates/product/components/product_details.html:87
+msgid "Description"
+msgstr "Opis"
+
+#: catalog/templates/catalog/category_details.html:13
+msgid "Is active"
+msgstr "Aktywna"
+
+#: catalog/templates/catalog/category_details.html:14
+#: product/forms.py:56
+msgid "Image"
+msgstr "Obraz"
+
+#: catalog/templates/catalog/category_form.html:9
+msgid "Create"
+msgstr "Utwórz"
+
+#: catalog/templates/catalog/category_form.html:11
+msgid "category"
+msgstr "kategoria"
+
+#: catalog/templates/catalog/category_list.html:6
+msgid "Category list"
+msgstr "Lista kategorii"
+
+#: catalog/templates/catalog/category_list.html:13
+msgid "No categories yet"
+msgstr "Brak kategorii"
+
+#: catalog/templates/catalog/category_list.html:17
+msgid "Add category"
+msgstr "Dodaj kategorię"
+
+#: core/templates/footer.html:10
+msgid "Megano"
+msgstr "Megano"
+
+#: core/templates/footer.html:16
+msgid "NAVIGATION"
+msgstr "NAWIGACJA"
+
+#: core/templates/footer.html:22 core/templates/header.html:49
+msgid "Catalog"
+msgstr "Katalog"
+
+#: core/templates/footer.html:25 core/templates/header.html:50
+msgid "Comparison"
+msgstr "Porównanie"
+
+#: core/templates/footer.html:42 core/templates/header.html:75
+msgid "Logout"
+msgstr "Wyloguj się"
+
+#: core/templates/footer.html:53
+msgid "CONTACTS"
+msgstr "KONTAKTY"
+
+#: core/templates/header.html:49
+msgid "Discounts"
+msgstr "Zniżki"
+
+#: core/templates/header.html:58
+msgid "User"
+msgstr "Użytkownik"
+
+#: core/templates/header.html:83
+msgid "cart"
+msgstr "koszyk"
+
+#: core/templates/header.html:90
+msgid "Show navigation"
+msgstr "Pokaż nawigację"
+
+#: core/templates/header.html:106 core/templates/header.html:108
+msgid "All categories"
+msgstr "Wszystkie kategorie"
+
+#: core/templates/header.html:122 core/templates/header.html:130
+msgid "search"
+msgstr "szukaj"
+
+#: core/templates/header.html:128
+msgid "Search products..."
+msgstr "Szukaj produktów..."
+
+#: core/templates/header.html:130
+msgid "Search"
+msgstr "Szukaj"
+
+#: core/templates/index.html:16
+msgid "Banner"
+msgstr "Baner"
+
+#: core/templates/index.html:60
+msgid "LIMITED OFFERS"
+msgstr "OFERTY LIMITOWANE"
+
+#: core/templates/index.html:105
+msgid "Popular Products"
+msgstr "Popularne produkty"
+
+#: core/templates/index.html:230
+msgid "Limited edition"
+msgstr "Edycja limitowana"
+
+#: order/forms.py:18
+msgid "Full name"
+msgstr "Imię i nazwisko"
+
+#: order/forms.py:20
+msgid "Phone"
+msgstr "Telefon"
+
+#: order/forms.py:24
+msgid "Email"
+msgstr "E-mail"
+
+#: order/forms.py:29
+msgid "You can change the password here"
+msgstr "Tutaj możesz zmienić hasło"
+
+#: order/forms.py:38
+msgid "Repeat password"
+msgstr "Powtórz hasło"
+
+#: order/forms.py:59
+msgid "Enter the phone number in the format +7 (XXX) XXX-XX-XX"
+msgstr "Wprowadź numer w formacie +7 (XXX) XXX-XX-XX"
+
+#: order/forms.py:73
+msgid "A user with this email is already registered. Please log in."
+msgstr "Użytkownik z tym adresem e-mail jest już zarejestrowany. Zaloguj się."
+
+#: order/forms.py:77
+msgid "Please enter and confirm your password."
+msgstr "Proszę wprowadzić i potwierdzić hasło."
+
+#: order/forms.py:80
+msgid "Passwords do not match."
+msgstr "Hasła nie są zgodne."
+
+#: order/forms.py:92
+msgid "Delivery method"
+msgstr "Metoda dostawy"
+
+#: order/forms.py:97
+msgid "City"
+msgstr "Miasto"
+
+#: order/forms.py:100
+msgid "e.g., Moscow"
+msgstr "np. Moskwa"
+
+#: order/forms.py:105
+msgid "Address"
+msgstr "Adres"
+
+#: order/forms.py:109
+msgid "Street, house, apartment"
+msgstr "Ulica, dom, mieszkanie"
+
+#: order/forms.py:131
+msgid "Pay by card online"
+msgstr "Zapłać kartą online"
+
+#: order/forms.py:132
+msgid "Pay online from a random account"
+msgstr "Zapłać online z losowego konta"
+
+#: order/forms.py:136
+msgid "Payment method"
+msgstr "Metoda płatności"
+
+#: order/templates/order/checkout_step.html:6
+#, python-format
+msgid ""
+"\n"
+"      Checkout step: %(step)s\n"
+"    "
+msgstr ""
+"\n"
+"      Krok zamówienia: %(step)s\n"
+"    "
+
+#: order/templates/order/checkout_step.html:17
+msgid "Back"
+msgstr "Wstecz"
+
+#: payment/templates/payment/payment_stub.html:6
+msgid "Order Payment"
+msgstr "Płatność za zamówienie"
+
+#: payment/templates/payment/payment_stub.html:7
+#, python-format
+msgid "Your order <strong>#%(order_id)s</strong> has been successfully placed!"
+msgstr "Twoje zamówienie <strong>#%(order_id)s</strong> zostało pomyślnie złożone!"
+
+#: payment/templates/payment/payment_stub.html:8
+#, python-format
+msgid "Amount to pay: <strong>%(total)s ₽</strong>"
+msgstr "Kwota do zapłaty: <strong>%(total)s ₽</strong>"
+
+#: payment/templates/payment/payment_stub.html:12
+msgid "Pay (placeholder)"
+msgstr "Zapłać (symulacja)"
+
+#: payment/templates/payment/payment_success.html:6
+msgid "Thank you for your payment!"
+msgstr "Dziękujemy za dokonanie płatności!"
+
+#: payment/templates/payment/payment_success.html:7
+msgid ""
+"Your order has been successfully paid. We will contact you shortly to "
+"confirm."
+msgstr ""
+"Twoje zamówienie zostało pomyślnie opłacone. Skontaktujemy się z Tobą wkrótce, aby je potwierdzić."
+
+#: payment/templates/payment/payment_success.html:8
+msgid "Return to Home"
+msgstr "Powrót na stronę główną"
+
+#: product/forms.py:19
+msgid "Review"
+msgstr "Opinia"
+
+#: product/forms.py:26
+msgid "Rating (1–5)"
+msgstr "Ocena (1–5)"
+
+#: product/forms.py:47
+msgid "Fill in only if the product is not in the database"
+msgstr "Wypełnij tylko, jeśli produktu nie ma w bazie"
+
+#: product/forms.py:69
+msgid "--- Create new product ---"
+msgstr "--- Utwórz nowy produkt ---"
+
+#: product/forms.py:87
+msgid "Select an existing product or provide data for a new one."
+msgstr "Wybierz istniejący produkt lub podaj dane dla nowego."
+
+#: product/forms.py:92
+msgid ""
+"You cannot select an existing product and create a new one at the same time."
+msgstr "Nie można jednocześnie wybrać istniejącego produktu i utworzyć nowego."
+
+#: product/templates/product/components/comparison.html:10
+msgid "Not enough data for comparison."
+msgstr "Za mało danych do porównania."
+
+#: product/templates/product/components/comparison.html:35
+#: product/templates/product/components/product_details.html:25
+msgid "Price not specified"
+msgstr "Cena nieokreślona"
+
+#: product/templates/product/components/comparison.html:44
+msgid "Products have no common attributes."
+msgstr "Produkty nie mają wspólnych atrybutów."
+
+#: product/templates/product/components/comparison.html:46
+msgid "All selected products have identical attributes."
+msgstr "Wszystkie wybrane produkty mają identyczne atrybuty."
+
+#: product/templates/product/components/comparison.html:48
+msgid "Features:"
+msgstr "Cechy:"
+
+#: product/templates/product/components/comparison.html:68
+msgid "Remove from comparison"
+msgstr "Usuń z porównania"
+
+#: product/templates/product/components/comparison.html:72
+#: product/templates/product/components/comparison.html:73
+#: product/templates/product/components/product_details.html:53
+#: product/templates/product/components/product_details.html:54
+msgid "Buy"
+msgstr "Kup"
+
+#: product/templates/product/components/comparison.html:81
+#: product/templates/product/components/viewed_products.html:37
+msgid "Number of products to display:"
+msgstr "Liczba produktów do wyświetlenia:"
+
+#: product/templates/product/components/comparison.html:85
+msgid "Only differing features"
+msgstr "Tylko różniące się cechy"
+
+#: product/templates/product/components/comparison.html:87
+#: product/templates/product/components/viewed_products.html:39
+msgid "Apply"
+msgstr "Zastosuj"
+
+#: product/templates/product/components/price_form.html:13
+#, python-format
+msgid "Editing price for %(name)s"
+msgstr "Edycja ceny dla %(name)s"
+
+#: product/templates/product/components/price_form.html:15
+msgid "Add new product for sale"
+msgstr "Dodaj nowy produkt na sprzedaż"
+
+#: product/templates/product/components/price_form.html:25
+msgid "Save changes"
+msgstr "Zapisz zmiany"
+
+#: product/templates/product/components/price_form.html:27
+msgid "Add product"
+msgstr "Dodaj produkt"
+
+#: product/templates/product/components/product_details.html:45
+msgid "in stock"
+msgstr "w magazynie"
+
+#: product/templates/product/components/product_details.html:63
+msgid "Congratulations!"
+msgstr "Gratulacje!"
+
+#: product/templates/product/components/product_details.html:64
+msgid "Close modal window"
+msgstr "Zamknij okno modalne"
+
+#: product/templates/product/components/product_details.html:67
+msgid "The product has been successfully added to the cart!"
+msgstr "Produkt został pomyślnie dodany do koszyka!"
+
+#: product/templates/product/components/product_details.html:76
+msgid "Add to comparison"
+msgstr "Dodaj do porównania"
+
+#: product/templates/product/components/product_details.html:90
+#: product/templates/product/components/product_details.html:120
+msgid "Specifications"
+msgstr "Specyfikacja"
+
+#: product/templates/product/components/product_details.html:93
+msgid "Sellers"
+msgstr "Sprzedawcy"
+
+#: product/templates/product/components/product_details.html:96
+#, python-format
+msgid "Reviews (%(review_count)s)"
+msgstr "Opinie (%(review_count)s)"
+
+#: product/templates/product/components/product_details.html:106
+msgid "Feature"
+msgstr "Cecha"
+
+#: product/templates/product/components/product_details.html:107
+msgid "Value"
+msgstr "Wartość"
+
+#: product/templates/product/components/product_details.html:112
+msgid "Type"
+msgstr "Typ"
+
+#: product/templates/product/components/product_details.html:135
+msgid "No specifications provided."
+msgstr "Brak podanych specyfikacji."
+
+#: product/templates/product/components/product_details.html:150
+#, python-format
+msgid ""
+"\n"
+"                        To leave a review, please <a href=\"%(url)s?"
+"next=%(request.path)s\">log in</a>.\n"
+"                        \n"
+msgstr ""
+"\n"
+"Aby zostawić opinię, proszę się <a href=\"%(url)s?next=%(request.path)s\">zalogować</a>.\n"
+"                        \n"
+
+
+#: product/templates/product/components/reviews_block.html:5
+msgid "review(s)"
+msgstr "opinia(e)"
+
+#: product/templates/product/components/reviews_block.html:18
+msgid "seller"
+msgstr "sprzedawca"
+
+#: product/templates/product/components/reviews_block.html:20
+msgid "product"
+msgstr "produkt"
+
+#: product/templates/product/components/reviews_block.html:37
+msgid "Show more"
+msgstr "Pokaż więcej"
+
+#: product/templates/product/components/reviews_block.html:43
+msgid "Add a review"
+msgstr "Dodaj opinię"
+
+#: product/templates/product/components/reviews_block.html:54
+msgid "Choose product:"
+msgstr "Wybierz produkt:"
+
+#: product/templates/product/components/reviews_block.html:67
+msgid "Submit review"
+msgstr "Wyślij opinię"
+
+#: product/templates/product/components/sellers_block.html:23
+msgid "Not currently for sale"
+msgstr "Aktualnie niedostępny w sprzedaży"
+
+#: product/templates/product/components/sellers_block.html:28
+msgid "Price:"
+msgstr "Cena:"
+
+#: product/templates/product/components/sellers_block.html:34
+msgid "In stock:"
+msgstr "W magazynie:"
+
+#: product/templates/product/components/sellers_block.html:35
+msgid "pcs"
+msgstr "szt."
+
+#: product/templates/product/components/sellers_block.html:43
+msgid "This product is currently not available from any sellers."
+msgstr "Ten produkt jest obecnie niedostępny u żadnego sprzedawcy."
+
+#: product/templates/product/components/viewed_products.html:8
+msgid "No viewed products."
+msgstr "Brak przeglądanych produktów."
+
+#: product/templates/product/components/viewed_products.html:30
+msgid "Remove"
+msgstr "Usuń"
+
+#: shopproject/settings/components/i18n.py:14
+msgid "English"
+msgstr "Angielski"
+
+#: shopproject/settings/components/i18n.py:15
+msgid "Russian"
+msgstr "Rosyjski"
+
+#: shopproject/settings/components/i18n.py:16
+msgid "Polish"
+msgstr "Polski"

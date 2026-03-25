@@ -1,0 +1,252 @@
+{% extends "base.html" %}
+{% load static %}
+{% load i18n %}
+{% load form_extras %}
+
+{% block content %}
+<div class="Middle Middle_top">
+    <div class="Section Section_column Section_columnLeft">
+        <div class="wrap">
+
+            <!-- Фильтр -->
+            <div class="Section-column">
+                <div class="Section-columnSection">
+                    <header class="Section-header">
+                        <strong class="Section-title">{% trans "Filter" %}</strong>
+                    </header>
+                    <div class="Section-columnContent">
+                        <form method="get" class="form">
+
+                            <!-- Диапазон цены -->
+                            <div class="form-group">
+                                <div class="range Section-columnRange">
+                                    <input class="range-line" id="price" name="price" type="text"
+                                           data-type="double"
+                                           data-min="0"
+                                           data-max="250000"
+                                           data-from="{{ request.GET.price_min|default:0 }}"
+                                           data-to="{{ request.GET.price_max|default:125000 }}" />
+                                    <div class="range-price">{% trans "PRICE:" %} <span id="price-text">₽{{ request.GET.price_min|default:0 }} - ₽{{ request.GET.price_max|default:250000 }}</span></div>
+                                </div>
+                                <input type="hidden" id="price_min" name="price_min" value="{{ request.GET.price_min|default:0 }}">
+                                <input type="hidden" id="price_max" name="price_max" value="{{ request.GET.price_max|default:125000 }}">
+                            </div>
+
+                            <!-- Название -->
+                            <div class="form-group">
+                                {{ filter_form.name }}
+                            </div>
+
+                            <!-- Наличие -->
+                            <div class="form-group">
+                                <label>{{ filter_form.in_stock }} {{ filter_form.in_stock.label }}</label>
+                            </div>
+
+<!--                            &lt;!&ndash; Бесплатная доставка &ndash;&gt;-->
+<!--                            <div class="form-group">-->
+<!--                                <label>{{ filter_form.free_shipping }} {{ filter_form.free_shipping.label }}</label>-->
+<!--                            </div>-->
+
+                            <!-- Бренды с выпадающим списком чекбоксов -->
+                            <div class="form-group dropdown">
+                              <label>{% trans "Brand:" %}</label>
+                              <div class="form-select" style="font-size: 16px; min-width: 250px; display: flex; align-items: center; cursor: pointer;" onclick="toggleDropdown('brandDropdown')">
+                                Выбрать бренды
+                              </div>
+                              <div id="brandDropdown" class="dropdown-content" style="display: none;">
+                                {% for checkbox in filter_form.brand %}
+                                  <label class="toggle-checkbox" style="display: block;">
+                                    {{ checkbox.tag }}
+                                    <span>{{ checkbox.choice_label }}</span>
+                                  </label>
+                                {% endfor %}
+                              </div>
+                            </div>
+
+                            <!-- Продавцы с выпадающим списком чекбоксов -->
+                            <div class="form-group dropdown">
+                              <label>{% trans "Seller:" %}</label>
+                              <div class="form-select" style="font-size: 16px; min-width: 250px; display: flex; align-items: center; cursor: pointer;" onclick="toggleDropdown('sellerDropdown')">
+                                Выбрать продавцов
+                              </div>
+                              <div id="sellerDropdown" class="dropdown-content" style="display: none;">
+                                {% for checkbox in filter_form.seller %}
+                                  <label class="toggle-checkbox" style="display: block;">
+                                    {{ checkbox.tag }}
+                                    <span>{{ checkbox.choice_label }}</span>
+                                  </label>
+                                {% endfor %}
+                              </div>
+                            </div>
+
+                            <!-- Категории -->
+                            <div class="form-group">
+                                <label>{% trans "Category:" %}</label>
+                                {{ filter_form.category }}
+                            </div>
+
+                            <!-- Динамические boolean-характеристики -->
+                            <div class="form-group">
+                                <label><strong>Доп. Характеристики:</strong></label>
+                                {% for field_name, field in filter_form.fields.items %}
+                                    {% if field_name|slice:"0:10" == "bool_attr_" %}
+                                        <div class="form-group">
+                                            <label>{{ field.label }}</label>
+                                            {{ filter_form|get_item:field_name }}
+                                        </div>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+
+                            <!-- Кнопка -->
+                            <div class="form-group">
+                                <button type="submit" class="btn btn_square btn_dark btn_narrow">{% trans "Filter" %}</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Контент -->
+            <div class="Section-content">
+                <!-- Сортировка -->
+                <div class="Sort">
+                    <div class="Sort-title">{% trans "Sort by:" %}</div>
+                    <div class="Sort-variants">
+                        <a class="Sort-sortBy" href="?sort=popularity">{% trans "Popularity ↑" %}</a>
+                        <a class="Sort-sortBy" href="?sort=price_asc">{% trans "Price ↑" %}</a>
+                        <a class="Sort-sortBy" href="?sort=price_desc">{% trans "Price ↓" %}</a>
+                        <a class="Sort-sortBy" href="?sort=reviews">{% trans "Reviews" %}</a>
+                        <a class="Sort-sortBy" href="?sort=newest">{% trans "Newest ↓" %}</a>
+                    </div>
+                </div>
+
+                <!-- Товары -->
+                <div class="Cards">
+                    {% for product in products %}
+                    <div class="Card">
+                        <a class="Card-picture" href="{% url 'product:product_detail_view' product.id %}">
+                            {% if product.image %}
+                                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                            {% else %}
+                                <img src="{% static 'frontend/assets/img/content/home/card.jpg' %}" alt="{% trans 'No image' %}">
+                            {% endif %}
+                        </a>
+                        <div class="Card-content">
+                            <strong class="Card-title">
+                                <a href="{% url 'product:product_detail_view' product.id %}">{{ product.name }}</a>
+                            </strong>
+                            <div class="Card-description">
+                                <div class="Card-cost">
+                                    <span class="Card-price">{{ product.avg_price|floatformat:2 }} ₽</span>
+                                </div>
+                                <div class="Card-category">{{ product.category.name }}</div>
+                                <div class="Card-hover">
+                                    <form class="Card-btnForm" action="{% url 'cart:cart_add' product.pk %}" method="post">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="quantity" value="1">
+                                        <input type="image" class="Card-btn" src="{% static 'frontend/assets/img/icons/card/cart.svg' %}" alt="{% trans 'Add to cart' %}">
+                                    </form>
+                                </div>
+                                <p>{% trans "Reviews:" %} <a href="{% url 'product:product_reviews' product.id %}">{{ product.review_count }}</a></p>
+                            </div>
+                        </div>
+                    </div>
+                    {% empty %}
+                        <p>{% trans "No products available." %}</p>
+                    {% endfor %}
+                </div>
+
+                <!-- Пагинация -->
+                <div class="Pagination">
+                    {% if is_paginated %}
+                    <div class="Pagination-ins">
+                        {% if page_obj.has_previous %}
+                        <a class="Pagination-element Pagination-element_prev" href="?page={{ page_obj.previous_page_number }}">
+                            <img src="{% static 'frontend/assets/img/icons/prevPagination.svg' %}" alt="{% trans 'Previous' %}">
+                        </a>
+                        {% endif %}
+                        {% for page_num in paginator.page_range %}
+                        <a class="Pagination-element {% if page_obj.number == page_num %}Pagination-element_current{% endif %}" href="?page={{ page_num }}">
+                            <span class="Pagination-text">{{ page_num }}</span>
+                        </a>
+                        {% endfor %}
+                        {% if page_obj.has_next %}
+                        <a class="Pagination-element Pagination-element_next" href="?page={{ page_obj.next_page_number }}">
+                            <img src="{% static 'frontend/assets/img/icons/nextPagination.svg' %}" alt="{% trans 'Next' %}">
+                        </a>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<!-- 👇 Всё, что касается ionRangeSlider -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/ion-rangeslider/2.3.1/css/ion.rangeSlider.min.css"/>
+
+<script>
+  window.jqFull = null;
+</script>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js" onload="
+    window.jqFull = jQuery.noConflict(true);
+    window.jQuery = window.jqFull;
+    window.$ = window.jqFull;
+"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/ion-rangeslider/2.3.1/js/ion.rangeSlider.min.js" onload="
+    window.jQuery = window._jqBackup;
+    delete window._jqBackup;
+"></script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    window.jqFull(".CategoriesButton-title").on("click", function () {
+      window.jqFull(this).next(".CategoriesButton-content").slideToggle(200);
+    });
+  });
+</script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const $slider = window.jqFull("#price");
+
+    $slider.ionRangeSlider({
+      type: "double",
+      min: parseInt($slider.data("min")),
+      max: parseInt($slider.data("max")),
+      from: parseInt($slider.data("from")),
+      to: parseInt($slider.data("to")),
+      postfix: " ₽",
+      onStart: updateFields,
+      onChange: updateFields
+    });
+
+    function updateFields(data) {
+      window.jqFull("#price_min").val(data.from);
+      window.jqFull("#price_max").val(data.to);
+      window.jqFull("#price-text").text("₽" + data.from + " - ₽" + data.to);
+    }
+  });
+</script>
+
+<script>
+    function toggleDropdown(id) {
+      const dropdown = document.getElementById(id);
+      dropdown.style.display = dropdown.style.display === 'none' ? 'block' : 'none';
+    }
+
+    document.addEventListener('click', function(event) {
+      if (!event.target.closest('.dropdown')) {
+        document.querySelectorAll('.dropdown-content').forEach(function(dropdown) {
+          dropdown.style.display = 'none';
+        });
+      }
+    });
+</script>
+{% endblock %}

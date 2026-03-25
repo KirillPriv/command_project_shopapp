@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block content %}
+<div class="SellerPage">
+    <div class="SellerProfile">
+        <div class="SellerProfile-header">
+            {% if cached_profile.avatar %}
+            <img src="{{ cached_profile.avatar }}"
+                 alt="{{ cached_profile.shop_name|default:_('Shop logo') }}"
+                 class="SellerProfile-logo">
+            {% endif %}
+
+            <div class="SellerProfile-info">
+                <h1 class="SellerProfile-title">{{ cached_profile.shop_name|default:_("Shop") }}</h1>
+
+                {% if cached_profile.address %}
+                <div class="SellerProfile-address">
+                    <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    {{ cached_profile.address }}
+                </div>
+                {% endif %}
+
+                {% if cached_profile.created_at %}
+                <div class="SellerProfile-since">
+                    {% blocktrans with year=cached_profile.created_at|date:"Y" %}
+                        On the site since {{ year }}
+                    {% endblocktrans %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        {% if cached_profile.description %}
+        <div class="SellerProfile-description">
+            <h3>{% trans "About the shop" %}</h3>
+            <p>{{ cached_profile.description|linebreaks }}</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="SellerProducts">
+        <h2 class="SellerProducts-title">{% trans "Seller's products" %}</h2>
+
+        {% if top_products %}
+        <div class="ProductGrid">
+            {% for product_price in top_products %}
+            <div class="ProductCard">
+                <a href="{% url 'product:product_detail_view' product_price.product.id %}" class="ProductCard-image">
+                    {% if product_price.product.image %}
+                    <img src="{{ product_price.product.image.url }}"
+                         alt="{{ product_price.product.name }}"
+                         loading="lazy">
+                    {% else %}
+                    <div class="ProductCard-noImage">{% trans "No image" %}</div>
+                    {% endif %}
+                </a>
+
+                <div class="ProductCard-content">
+                    <h3 class="ProductCard-title">
+                        <a href="{% url 'product:product_detail_view' product_price.product.id %}">
+                            {{ product_price.product.name }}
+                        </a>
+                    </h3>
+
+                    <div class="ProductCard-price">${{ product_price.price }}</div>
+
+                    <div class="ProductCard-stock {% if product_price.stock <= 0 %}outOfStock{% endif %}">
+                        {% if product_price.stock > 0 %}
+                        {% blocktrans with count=product_price.stock %}
+                            In stock: {{ count }} pcs.
+                        {% endblocktrans %}
+                        {% else %}
+                        {% trans "Out of stock" %}
+                        {% endif %}
+                    </div>
+
+                    <button class="ProductCard-addToCart" data-product-id="{{ product_price.product.id }}">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        </svg>
+                        {% trans "Add to cart" %}
+                    </button>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="SellerProducts-empty">
+            <p>{% trans "No products for sale yet" %}</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'frontend/assets/css/seller.css' %}">
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'frontend/assets/js/seller.js' %}"></script>
+{% endblock %}

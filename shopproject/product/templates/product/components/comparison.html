@@ -1,0 +1,195 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load dict_extras %}
+{% load i18n %}
+
+{% block content %}
+<div class="wrap">
+    {% if not_enough_products %}
+    <div style="height: 200px;"></div>
+    <p align="center">{% trans "Not enough data for comparison." %}</p>
+    <div style="height: 200px;"></div>
+    {% else %}
+    <div class="Product">
+        <div class="ProductCard">
+            {% for product in products %}
+            <div class="ProductCard-desc">
+                <div class="ProductCard-header">
+                    <h2 class="ProductCard-title">{{ product.name }}</h2>
+                    <div class="ProductCard-look">
+                        <div class="ProductCard-photo">
+                            {% if product.image %}
+                            <img src="{{ product.image.url }}" alt="{{ product.name }}" height="300"/>
+                            {% else %}
+                            <img src="assets/img/no_image.png" alt="{% trans 'No image' %}"/>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                <div class="ProductCard-info">
+                    <div class="ProductCard-cost">
+                        <div class="ProductCard-price">
+                            {% if product_average_prices|get_item:product.id %}
+                            ${{ product_average_prices|get_item:product.id|floatformat:2 }}
+                            {% else %}
+                            {% trans "Price not specified" %}
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                <!-- Добавляем блок с характеристиками -->
+                <div style="height: 200px;">
+                    <p></p>
+                    {% if no_common_attributes %}
+                    <p>{% trans "Products have no common attributes." %}</p>
+                    {% elif no_differing_attributes %}
+                    <p>{% trans "All selected products have identical attributes." %}</p>
+                    {% else %}
+                    <h3>{% trans "Features:" %}</h3>
+                    <table class="Product-features">
+                        <tbody>
+                        {% with product_attrs=filtered_product_attributes|dict_get:product.id %}
+                        {% for attr_name, attr_value in product_attrs.items %}
+                        <tr>
+                            <td class="Feature-name">
+                                {{ attr_name }}
+                            </td>
+                            <td class="Feature-value">{{ attr_value }}</td>
+                        </tr>
+                        {% endfor %}
+                        {% endwith %}
+                        </tbody>
+                    </table>
+                    {% endif %}
+                </div>
+                <div class="ProductCard-cart">
+                    <div class="ProductCard-cartElement">
+                        <a class="btn btn_secondary" href="{% url 'product:remove_from_comparison' product.id %}">
+                            <span class="btn-content">{% trans "Remove from comparison" %}</span>
+                        </a>
+                        <select class="form-select">
+                            {% with product_prices=product_prices_map|get_item:product.id %}
+                            {% for product_price in product_prices %}
+                            <option value="{{ product_price.id }}" data-stock="{{ product_price.stock }}">
+                                {{ product_price.seller.profile.shop_name }} - {{ product_price.price }}₽ ({% trans "in stock" %}: {{ product_price.stock }})
+                            </option>
+                            {% endfor %}
+                            {% endwith %}
+                        </select>
+
+                        <form method="post">
+                            {% csrf_token %}
+                            <input type="hidden" name="update" value="false">
+                            <button type="submit" class="btn btn_primary" style="margin-left: 20px; margin-top: 20px;">
+                                <img class="btn-icon" src="{% static 'frontend/assets/img/icons/card/cart_white.svg' %}"
+                                     alt="{% trans 'Buy' %}"/>
+                                <span class="btn-content">{% trans "Buy" %}</span>
+                            </button>
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <form method="get">
+            <label for="limit">{% trans "Number of products to display:" %}</label>
+            <input type="number" id="limit" name="limit" value="{{ request.GET.limit|default:4 }}" min="1">
+            <label style="margin-left: 20px;">
+                <input type="checkbox" name="show_diff" {% if show_diff %}checked{% endif %}>
+                {% trans "Only differing features" %}
+            </label>
+            <button type="submit">{% trans "Apply" %}</button>
+        </form>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'frontend/assets/plg/range/ion.rangeSlider.min.js' %}"></script>
+<script src="{% static 'frontend/assets/js/scripts.js' %}"></script>
+<script src="{% static 'frontend/assets/js/comparison.js' %}"></script>
+
+<!-- Модалка подключается один раз -->
+<div id="modal_open" class="my_modal" style="display: none;">
+    <div class="my_modal-dialog">
+        <div class="my_modal-content">
+            <div class="my_modal-header">
+                <p class="my_modal-title">{% trans "Congratulations!" %}</p>
+                <a href="#" title="{% trans 'Close modal window' %}" class="close" id="modal-close">×</a>
+            </div>
+            <div class="my_modal-body">
+                <p>{% trans "The product has been successfully added to the cart!" %}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.ProductCard-cartElement').forEach(function (cartElement) {
+        const form = cartElement.querySelector('form');
+        const sellerSelect = cartElement.querySelector('.form-select');
+        const csrfToken = form.querySelector('[name=csrfmiddlewaretoken]').value;
+
+        const modal = document.getElementById('modal_open');
+        const modalClose = document.getElementById('modal-close');
+
+        if (!form || !sellerSelect) return;
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const sellerId = sellerSelect.value;
+            const quantity = 1;
+
+            const langPrefix = window.location.pathname.match(/^\/([a-z]{2})(\/|$)/);
+            const prefix = langPrefix ? `/${langPrefix[1]}` : '';
+
+            fetch(`${prefix}/cart/add/${sellerId}/`, {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': csrfToken,
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8'
+                },
+                body: `quantity=${quantity}&update=false`
+            })
+            .then(response => {
+                if (!response.ok) {
+                    return response.json().then(data => {
+                        throw new Error(data.error || 'Ошибка добавления в корзину');
+                    });
+                }
+                return response.json();
+            })
+            .then(data => {
+                if (data.success && modal) {
+                    modal.style.display = 'block';
+                } else if (data.redirect_url) {
+                    window.location.href = data.redirect_url;
+                } else {
+                    alert(data.error || 'Ошибка добавления в корзину');
+                }
+            })
+            .catch(error => alert(error.message));
+        });
+
+        // Закрытие модального окна
+        if (modal && modalClose) {
+            modalClose.addEventListener('click', function (e) {
+                e.preventDefault();
+                modal.style.display = 'none';
+            });
+
+            window.onclick = function (event) {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            };
+        }
+    });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}
+{% trans "Login" %}
+{% endblock %}
+
+{% block content %}
+<div class="wrapper">
+    <div class="header">
+        <h3 class="sign-in">{% trans "Login" %}</h3>
+    </div>
+    <div class="clear"></div>
+    {% if form.errors %}
+    <div class="error-message" style="color: red; margin-bottom: 10px;">
+        {% trans "Invalid username or password." %}
+    </div>
+    {% endif %}
+    <form method="post">
+        {% csrf_token %}
+        <div>
+            <input class="user-input" type="text" name="username" id="name" placeholder="{% trans 'Login/E-mail' %}"/>
+        </div>
+        <div>
+            <input type="password" name="password" id="password" placeholder="*********"/>
+        </div>
+        <div>
+            <input type="submit" value="{% trans 'Log in' %}"/>
+        </div>
+        <a class="forgot-label" href="{% url 'account:password_reset' %}">{% trans "Forgot password?" %}</a>
+        <a class="registr" href="{% url 'account:register' %}">{% trans "Register" %}</a>
+        <input type="hidden" name="next" value="{{ next }}" />
+    </form>
+</div>
+{% endblock %}

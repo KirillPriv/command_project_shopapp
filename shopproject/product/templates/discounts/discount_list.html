@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+  List of discounts
+{% endblock %}
+
+{% block extra_css %}
+<style>
+  .discount-list {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 15px;
+  }
+  .discount-item {
+    background: #fff;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 8px rgba(0,0,0,0.08);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: box-shadow 0.3s ease;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+  }
+  .discount-item:hover {
+    box-shadow: 0 0 15px rgba(0,0,0,0.15);
+  }
+  .discount-image {
+    width: 120px;
+    height: 120px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    object-fit: contain;
+  }
+  .discount-content {
+    flex-grow: 1;
+  }
+  .discount-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+  .discount-description {
+    font-size: 14px;
+    color: #555;
+    max-height: 48px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 10px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+  .discount-dates {
+    display: flex;
+    gap: 15px;
+    font-size: 13px;
+    color: #666;
+  }
+  .discount-date-icon {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .discount-date-icon img {
+    width: 16px;
+    height: 16px;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="discount-list">
+  {% if discounts %}
+    {% for discount in discounts %}
+      {% with dis=discount.instance %}
+      <a href="{% url 'product:discount_detail' discount.type dis.pk %}" class="discount-item" title="{{ dis.title }}">
+        {% if discount.type == 'cart' %}
+          <img src="{% static 'frontend/assets/img/no_image.png' %}" alt="Нет изображения" class="discount-image">
+        {% else %}
+          {% if discount.image_url %}
+            <img src="{{ discount.image_url }}" alt="{{ dis.title }}" class="discount-image">
+          {% else %}
+            <img src="{% static 'frontend/assets/img/no_image.png' %}" alt="Нет изображения" class="discount-image">
+          {% endif %}
+        {% endif %}
+
+        <div class="discount-content">
+          <div class="discount-title">{{ dis.title|truncatechars:150 }}</div>
+          <div class="discount-description">{{ dis.description|default:"Описание отсутствует"|truncatechars:200 }}</div>
+          <div class="discount-dates">
+            <div class="discount-date-icon">
+              {% if dis.end_date %}
+                <div class="CountDown" data-date="{{ dis.end_date|date:'c' }}">
+                  <div class="CountDown-block">
+                    <div class="CountDown-wrap">
+                      <div class="CountDown-days"></div><span class="CountDown-label">Дни</span>
+                    </div>
+                  </div>
+                  <div class="CountDown-block">
+                    <div class="CountDown-wrap">
+                      <div class="CountDown-hours"></div><span class="CountDown-label">Часы</span>
+                    </div>
+                  </div>
+                  <div class="CountDown-block">
+                    <div class="CountDown-wrap">
+                      <div class="CountDown-minutes"></div><span class="CountDown-label">Минуты</span>
+                    </div>
+                  </div>
+                  <div class="CountDown-block">
+                    <div class="CountDown-wrap">
+                      <div class="CountDown-secs"></div><span class="CountDown-label">Секунды</span>
+                    </div>
+                  </div>
+                </div>
+              {% else %}
+                <span>Скидка бессрочная</span>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </a>
+      {% endwith %}
+    {% endfor %}
+  {% else %}
+    <div style="height: 50px;"></div>
+    <p align="center">Активных скидок нет.</p>
+    <div style="height: 50px;"></div>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'frontend/assets/plg/range/ion.rangeSlider.min.js' %}"></script>
+<script src="{% static 'frontend/assets/js/scripts.js' %}"></script>
+<script>
+  window.serverTime = {{ now|date:"U" }} * 1000;
+
+  document.addEventListener("DOMContentLoaded", function () {
+    let serverTime = window.serverTime || Date.now();
+    const clientTime = Date.now();
+    const timeOffset = serverTime - clientTime; // разница между сервером и клиентом
+
+    let tickCount = 0;
+
+    function updateCountdowns() {
+      const countdowns = document.querySelectorAll('.CountDown');
+      let needReload = false;
+
+      countdowns.forEach(countdown => {
+        const dateStr = countdown.getAttribute('data-date');
+        if (!dateStr) return;
+
+        const endDate = new Date(dateStr);
+        const now = new Date(Date.now() + timeOffset);
+
+        const diff = endDate.getTime() - now.getTime();
+
+        if (diff <= 0) {
+          needReload = true;
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        countdown.querySelector('.CountDown-days').textContent = days;
+        countdown.querySelector('.CountDown-hours').textContent = hours.toString().padStart(2, '0');
+        countdown.querySelector('.CountDown-minutes').textContent = minutes.toString().padStart(2, '0');
+        countdown.querySelector('.CountDown-secs').textContent = seconds.toString().padStart(2, '0');
+      });
+
+      tickCount++;
+
+      // Проверяем окончание скидок не чаще, чем раз в 5 секунд
+      if (needReload && tickCount % 5 === 0) {
+        location.reload();
+      }
+    }
+
+    updateCountdowns();
+    setInterval(updateCountdowns, 1000);
+  });
+</script>
+{% endblock %}

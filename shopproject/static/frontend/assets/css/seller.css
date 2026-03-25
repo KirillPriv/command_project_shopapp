@@ -1,0 +1,211 @@
+/* Основные стили страницы продавца */
+.SellerPage {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Стили профиля продавца */
+.SellerProfile {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    padding: 30px;
+    margin-bottom: 30px;
+}
+
+.SellerProfile-header {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 20px;
+}
+
+.SellerProfile-logo {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #eee;
+}
+
+.SellerProfile-info {
+    flex: 1;
+}
+
+.SellerProfile-title {
+    font-size: 28px;
+    margin: 0 0 10px 0;
+    color: #333;
+}
+
+.SellerProfile-address {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.SellerProfile-address .icon {
+    color: #007bff;
+}
+
+.SellerProfile-since {
+    color: #888;
+    font-size: 14px;
+}
+
+.SellerProfile-description {
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+}
+
+.SellerProfile-description h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: #444;
+}
+
+/* Стили для товаров продавца */
+.SellerProducts {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    padding: 30px;
+}
+
+.SellerProducts-title {
+    font-size: 24px;
+    margin: 0 0 25px 0;
+    color: #333;
+}
+
+.ProductGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.ProductCard {
+    border: 1px solid #eee;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.ProductCard:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.ProductCard-image {
+    display: block;
+    height: 200px;
+    background: #f9f9f9;
+    position: relative;
+}
+
+.ProductCard-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ProductCard-noImage {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #999;
+}
+
+.ProductCard-content {
+    padding: 15px;
+}
+
+.ProductCard-title {
+    font-size: 16px;
+    margin: 0 0 10px 0;
+    height: 40px;
+    overflow: hidden;
+}
+
+.ProductCard-title a {
+    color: #333;
+    text-decoration: none;
+}
+
+.ProductCard-title a:hover {
+    color: #007bff;
+}
+
+.ProductCard-price {
+    font-size: 18px;
+    font-weight: bold;
+    color: #007bff;
+    margin-bottom: 8px;
+}
+
+.ProductCard-stock {
+    font-size: 14px;
+    color: #28a745;
+    margin-bottom: 15px;
+}
+
+.ProductCard-stock.outOfStock {
+    color: #dc3545;
+}
+
+.ProductCard-addToCart {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 10px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.ProductCard-addToCart:hover {
+    background: #0056b3;
+}
+
+.ProductCard-addToCart svg {
+    stroke: white;
+}
+
+.SellerProducts-empty {
+    text-align: center;
+    padding: 40px;
+    color: #666;
+    font-size: 18px;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .SellerProfile-header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .SellerProfile-logo {
+        width: 120px;
+        height: 120px;
+    }
+
+    .ProductGrid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .ProductGrid {
+        grid-template-columns: 1fr;
+    }
+}

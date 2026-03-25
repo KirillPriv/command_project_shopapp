@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="Middle Middle_top">
+    <div class="Section">
+        <div class="wrap">
+            <div class="ProgressPayment">
+                <div class="ProgressPayment-title">
+                    Ждем подтверждения оплаты платежной системой
+                </div>
+                <div class="ProgressPayment-icon">
+                    <div class="cssload-thecube">
+                        <div class="cssload-cube cssload-c1"></div>
+                        <div class="cssload-cube cssload-c2"></div>
+                        <div class="cssload-cube cssload-c4"></div>
+                        <div class="cssload-cube cssload-c3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+let attempts = 0;
+const maxAttempts = 10;
+
+function checkPaymentStatus() {
+    fetch("{% url 'payment:payment_status' order.id %}")
+        .then(response => response.json())
+        .then(data => {
+            if (data.success === 'true') {
+                window.location.href = "{% url 'payment:payment_success' order.id %}";
+            } else if (data.status === 'error') {
+                window.location.href = "{% url 'payment:payment_failed' order.id %}?message=" + encodeURIComponent(data.message);
+            } else {
+                attempts++;
+                if (attempts < maxAttempts) {
+                    setTimeout(checkPaymentStatus, 3000);
+                } else {
+                    window.location.href = "{% url 'payment:payment_timeout' order.id %}";
+                }
+            }
+        })
+        .catch(error => {
+            console.error("Ошибка проверки статуса:", error);
+            if (attempts < maxAttempts) {
+                setTimeout(checkPaymentStatus, 3000);
+            }
+        });
+}
+
+document.addEventListener('DOMContentLoaded', checkPaymentStatus);
+</script>
+
+{% endblock %}

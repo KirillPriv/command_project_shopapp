@@ -1,0 +1,50 @@
+/* Стили для табов */
+.Tabs-links {
+    display: flex;
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 20px;
+}
+.Tabs-link {
+    cursor: pointer;
+    text-decoration: none;
+    color: #000;
+    padding: 10px 20px;
+    border-bottom: 2px solid transparent;
+    margin-right: 10px;
+}
+.Tabs-link_ACTIVE {
+    font-weight: bold;
+    border-bottom: 2px solid #007bff;
+    color: #007bff;
+}
+.Tabs-block {
+    display: none;
+}
+.Tabs-block_ACTIVE {
+    display: block;
+}
+
+.Amount-input {
+    -moz-appearance: textfield; /* Для Firefox */
+    background-color: #fff;
+    border: solid thin #80808080;
+    color: #000;
+    text-align: center;
+    width: 50px;
+}
+
+.Amount-input::-webkit-inner-spin-button,
+.Amount-input::-webkit-outer-spin-button {
+    -webkit-appearance: none;  /* Для Chrome, Safari, Opera */
+    margin: 0;
+}
+
+.Amount-input:focus {
+    outline: none;
+}
+
+.product-image {
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+}

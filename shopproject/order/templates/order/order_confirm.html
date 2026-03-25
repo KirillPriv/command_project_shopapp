@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="Middle Middle_top">
+    <div class="Section Section_column Section_columnRight">
+        <div class="wrap">
+            <div class="Section-content">
+                <header class="Section-header">
+                    <h2 class="Section-title">Подтверждение заказа</h2>
+                </header>
+
+                <div class="Order">
+                    <!-- Информация о доставке -->
+                    <div class="Order-info">
+                        <div class="Order-infoType">Доставка:</div>
+                        <div class="Order-infoContent">
+                            {{ confirmation.delivery_type }},
+                            {{ confirmation.delivery_city }},
+                            {{ confirmation.delivery_address }}
+                        </div>
+                    </div>
+
+                    <!-- Способ оплаты -->
+                    <div class="Order-info">
+                        <div class="Order-infoType">Оплата:</div>
+                        <div class="Order-infoContent">
+                            {% if confirmation.payment_type == 'card' %}
+                                Картой онлайн
+                            {% else %}
+                                Со случайного счета
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Итоговая стоимость -->
+                    <div class="Order-info">
+                        <div class="Order-infoType">Итого к оплате:</div>
+                        <div class="Order-infoContent">{{ confirmation.total_price }} руб.</div>
+                    </div>
+
+                    <!-- Кнопки действий -->
+                    <form method="post" action="{% url 'order:process_payment' order.id %}">
+                        {% csrf_token %}
+                        <div class="Order-footer">
+                            <a href="{% url 'order:checkout' %}" class="btn btn_muted">
+                                ← Вернуться к редактированию
+                            </a>
+                            <button type="submit" class="btn btn_success">
+                                Подтвердить и перейти к оплате
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

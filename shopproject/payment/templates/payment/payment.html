@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="Middle Middle_top">
+    <div class="Section">
+        <div class="wrap">
+            <form class="form Payment" action="{% url 'payment:process_payment' order.id %}" method="post">
+                {% csrf_token %}
+                <input type="hidden" name="payment_type" value="card">
+
+                <div class="Payment-card">
+                    <div class="form-group">
+                        <label class="form-label">Номер карты</label>
+                        <input class="form-input Payment-bill" name="card_number" type="text"
+                               placeholder="9999 9999" required>
+                    </div>
+                </div>
+
+                <div class="Payment-pay">
+                    <button type="submit" class="btn btn_primary">Оплатить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

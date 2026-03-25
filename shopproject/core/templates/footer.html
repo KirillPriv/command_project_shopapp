@@ -1,0 +1,78 @@
+{% load static i18n %}
+
+<footer class="Footer">
+  <div class="wrap">
+    <div class="row Footer-main">
+
+      <!-- Логотип -->
+      <div class="row-block">
+        <a class="logo Footer-logo" href="#">
+          <img class="logo-image" src="{% static 'frontend/assets/img/logo_footer.png' %}" alt="{% trans 'Megano' %}" />
+        </a>
+      </div>
+
+      <!-- Навигация -->
+      <div class="row-block">
+        <strong class="Footer-title">{% trans "NAVIGATION" %}</strong>
+        <ul class="menu menu_vt Footer-menu">
+          <li class="menu-item">
+            <a class="menu-link" href="{% url 'core:index' %}">{% trans "Home" %}</a>
+          </li>
+          <li class="menu-item">
+            <a class="menu-link" href="{% url 'catalog:catalog_list' %}">{% trans "Catalog" %}</a>
+          </li>
+          <li class="menu-item">
+            <a class="menu-link" href="{% url 'product:comparison_view'%}">{% trans "Comparison" %}</a>
+          </li>
+          <li class="menu-item">
+            {% if user.is_authenticated %}
+                {% if user.profile.roles == 'seller' %}
+                  <a class="dropdown-content-a" href="{% url 'account:seller_dashboard' %}">{% trans "My store" %}</a>
+                {% else %}
+                  <a class="dropdown-content-a" href="{% url 'account:profile' user.profile.pk %}">{% trans "Profile" %}</a>
+                {% endif %}
+
+              {% comment %}
+                {% if user.is_staff %}
+                <a class="dropdown-content-a" href="#">{% trans "Admin area" %}</a>
+                {% endif %}
+              {% endcomment %}
+
+                <a class="dropdown-content-a" href="{% url 'account:logout' %}">{% trans "Logout" %}</a>
+              {% else %}
+                <a class="dropdown-content-a" href="{% url 'account:login' %}">{% trans "Login" %}</a>
+                <a class="dropdown-content-a" href="{% url 'account:register' %}">{% trans "Register" %}</a>
+              {% endif %}
+          </li>
+        </ul>
+      </div>
+
+      <!-- Контакты -->
+      <div class="row-block">
+        <strong class="Footer-title">{% trans "CONTACTS" %}</strong>
+        <p>
+          Phone: 8.800.200.600<br />
+          Email: xxx@meg.com
+        </p>
+        <ul class="menu menu_img menu_smallImg Footer-menuSoc">
+          <li class="menu-item">
+            <a class="menu-link" href="#"><img src="{% static 'frontend/assets/img/icons/socialFooter/fb.svg' %}" alt="fb" /></a>
+          </li>
+          <li class="menu-item">
+            <a class="menu-link" href="#"><img src="{% static 'frontend/assets/img/icons/socialFooter/tw.svg' %}" alt="tw" /></a>
+          </li>
+          <li class="menu-item">
+            <a class="menu-link" href="#"><img src="{% static 'frontend/assets/img/icons/socialFooter/in.svg' %}" alt="in" /></a>
+          </li>
+          <li class="menu-item">
+            <a class="menu-link" href="#"><img src="{% static 'frontend/assets/img/icons/socialFooter/pt.svg' %}" alt="pt" /></a>
+          </li>
+          <li class="menu-item">
+            <a class="menu-link" href="#"><img src="{% static 'frontend/assets/img/icons/socialFooter/mail.svg' %}" alt="mail" /></a>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</footer>

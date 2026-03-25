@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<h2>
+  {% if object %}
+    {% trans "Edit" %}
+  {% else %}
+    {% trans "Create" %}
+  {% endif %}
+  {% trans "category" %}
+</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">{% trans "Save" %}</button>
+</form>
+{% endblock %}
+
+{% block extra_js %}
+    <!-- Перенесите специфичные для главной страницы скрипты -->
+    <script src="{% static 'frontend/assets/plg/CountDown/countdown.js' %}"></script>
+    <script src="{% static 'frontend/assets/plg/range/ion.rangeSlider.min.js' %}"></script>
+    <script src="{% static 'frontend/assets/plg/Slider/slick.min.js' %}"></script>
+    <script src="{% static 'frontend/assets/js/scripts.js' %}"></script>
+{% endblock %}

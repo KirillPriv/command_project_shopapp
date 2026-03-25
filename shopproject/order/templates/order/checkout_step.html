@@ -1,0 +1,179 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block content %}
+<div class="Middle Middle_top">
+    <div class="Section Section_column Section_columnRight Section_columnWide Order">
+        <div class="wrap">
+            <!-- Прогресс-бар -->
+            <div class="Section-column">
+                <div class="Section-columnSection">
+                    <header class="Section-header">
+                        <strong class="Section-title">Прогресс заполнения</strong>
+                    </header>
+                    <div class="Section-columnContent">
+                        <div class="NavigateProfile">
+                            <ul class="menu menu_vt">
+                                {% for step in wizard.steps.all %}
+                                    <li class="menu-item{% if wizard.steps.current == step %} menu-item_ACTIVE{% endif %}">
+                                        <a class="menu-link"
+                                           href="#"
+                                           onclick="event.preventDefault(); document.getElementById('goto_step_{{ step }}').click();">
+                                            Шаг {{ forloop.counter }}.
+                                            {% if step == 'user' %}Данные пользователя{% endif %}
+                                            {% if step == 'delivery' %}Доставка{% endif %}
+                                            {% if step == 'payment' %}Оплата{% endif %}
+                                            {% if step == 'confirm' %}Подтверждение{% endif %}
+                                        </a>
+                                    </li>
+                                {% endfor %}
+                        </ul>
+
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+            <!-- Основной контент -->
+            <div class="Section-content">
+                <form class="form" method="post">
+                    {% csrf_token %}
+                    {{ wizard.management_form }}
+
+                    <!-- Шаг 1: Данные пользователя -->
+                    {% if wizard.steps.current == 'user' %}
+                    <div class="Order-block Order-block_OPEN" id="step1">
+                        <header class="Section-header Section-header_sm">
+                            <h2 class="Section-title">Шаг 1. Параметры пользователя</h2>
+                        </header>
+                        <div class="row">
+                            <div class="row-block">
+                                <div class="form-group">
+                                    <label class="form-label" for="{{ form.full_name.id_for_label }}">ФИО</label>
+                                    {{ form.full_name }}
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="{{ form.phone.id_for_label }}">Телефон</label>
+                                    {{ form.phone }}
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="{{ form.email.id_for_label }}">E-mail</label>
+                                    {{ form.email }}
+                                </div>
+                            </div>
+
+                            {% if not user.is_authenticated %}
+                            <div class="row-block">
+                                <div class="form-group">
+                                    <label class="form-label" for="{{ form.password.id_for_label }}">Пароль</label>
+                                    {{ form.password }}
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="{{ form.passwordReply.id_for_label }}">Подтверждение пароля</label>
+                                    {{ form.passwordReply }}
+                                </div>
+                                <div class="form-group">
+                                    <a class="btn btn_muted Order-btnReg" href="{% url 'login' %}">Я уже зарегистрирован</a>
+                                </div>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <!-- Шаг 2: Доставка -->
+
+                    {% if wizard.steps.current == 'delivery' %}
+                      <div>
+                        <header class="Section-header Section-header_sm">
+                            <h2 class="Section-title">Шаг 2. Способ доставки</h2>
+                        </header>
+                        {{ form.as_p }}
+                      </div>
+                    {% endif %}
+
+                    <!-- Шаг 3: Оплата -->
+                    {% if wizard.steps.current == 'payment' %}
+                    <div class="Order-block Order-block_OPEN" id="step4">
+                        <header class="Section-header Section-header_sm">
+                            <h2 class="Section-title">Шаг 3. Способ оплаты</h2>
+                        </header>
+
+                        <div class="form-group">
+                            <label class="form-label">Способ оплаты</label>
+                            {{ form.payment_type }}
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <!-- Шаг 4: Подтверждение -->
+                    {% if wizard.steps.current == 'confirm' %}
+                    <div class="Order-block Order-block_OPEN">
+                        <header class="Section-header Section-header_sm">
+                            <h2 class="Section-title">Шаг 4. Подтверждение заказа</h2>
+                        </header>
+
+                        <div class="Order-summary">
+                            <h3>Ваш заказ:</h3>
+                            <ul>
+                                {% for item in cart_items %}
+                                    <li>{{ item.product_name }} — {{ item.quantity }} × {{ item.price }} ₽</li>
+                                {% endfor %}
+                            </ul>
+                            <p><strong>Доставка:</strong> {{ delivery_type }}</p>
+                            <p><strong>Адрес:</strong> {{ delivery_address }}</p>
+                            <p><strong>Итого:</strong> {{ total_price }} ₽</p>
+                        </div>
+
+                        <div class="form-group">
+                            {{ form.comment.label_tag }} {{ form.comment }}
+                        </div>
+                        <div class="form-group">
+                            {{ form.confirm.label_tag }} {{ form.confirm }}
+                        </div>
+                    </div>
+                    {% endif %}
+
+
+                    <!-- Навигация -->
+                    <div class="Order-footer">
+                        {% for step in wizard.steps.all %}
+                            <button type="submit" name="wizard_goto_step" value="{{ step }}"
+                                    id="goto_step_{{ step }}" style="display: none;"></button>
+                        {% endfor %}
+                        {% if wizard.steps.prev %}
+                        <button name="wizard_goto_step" type="submit" value="{{ wizard.steps.prev }}"
+                                class="btn btn-secondary">Назад</button>
+                        {% endif %}
+
+                        <button type="submit" class="btn btn_success">
+                            {% if wizard.steps.next %}Дальше{% else %}Оплатить{% endif %}
+                        </button>
+                    </div>
+
+                    <!-- Вывод ошибок -->
+                    {% if form.errors %}
+                    <div class="alert alert-danger mt-3">
+                        {% for field, errors in form.errors.items %}
+                            {% for error in errors %}
+                                <p>{{ error }}</p>
+                            {% endfor %}
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="{% static 'frontend/assets/js/phone_mask.js' %}"></script>
+
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'frontend/assets/plg/range/ion.rangeSlider.min.js' %}"></script>
+    <script src="{% static 'frontend/assets/js/scripts.js' %}"></script>
+{% endblock %}

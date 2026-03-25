@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}
+{% blocktrans %}Category №{{ category.pk }}{% endblocktrans %}
+{% endblock %}
+
+{% block content %}
+<h1>{{ category.name }}</h1>
+<div>
+    <div>{% trans "Description" %}: <em>{{ category.name }}</em></div>
+    <div>{% trans "Is active" %}: {{ category.is_active }}</div>
+    <div>{% trans "Image" %}: {{ category.image }}</div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+    <!-- Перенесите специфичные для главной страницы скрипты -->
+    <script src="{% static 'frontend/assets/plg/CountDown/countdown.js' %}"></script>
+    <script src="{% static 'frontend/assets/plg/range/ion.rangeSlider.min.js' %}"></script>
+    <script src="{% static 'frontend/assets/plg/Slider/slick.min.js' %}"></script>
+    <script src="{% static 'frontend/assets/js/scripts.js' %}"></script>
+{% endblock %}

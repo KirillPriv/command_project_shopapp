@@ -1,0 +1,47 @@
+<!-- Продавцы -->
+{% load static %}
+{% load i18n %}
+<div id="sellers">
+    <div class="Section-content">
+        <div class="Orders">
+            {% if product_prices %}
+            {% for price in product_prices %}
+            <div class="Order Order_anons">
+                <div class="Order-personal">
+                    <div class="row">
+                        <div class="row-block">
+
+                            {% if price.seller and price.seller.profile and price.seller.profile.shop_name %}
+                                <a class="Order-title" href="{% url 'account:seller_detail' price.seller.id %}">
+                                    {{ price.seller.profile.shop_name }}
+                                </a>
+                            {% elif price.seller and price.seller.profile %}
+                                <a class="Order-title" href="{% url 'account:seller_detail' price.seller.id %}">
+                                    {{ price.seller.profile.user.email|default:_("Seller") }}
+                                </a>
+                            {% else %}
+                                <span class="Order-title">{% trans "Not currently for sale" %}</span>
+                            {% endif %}
+                        </div>
+                        <div class="row-block">
+                            <div class="Order-info">
+                                <div class="Order-infoType">{% trans "Price:" %}</div>
+                                <div class="Order-infoContent">
+                                    <span class="Order-price">{{ price.price }}₽</span>
+                                </div>
+                            </div>
+                            <div class="Order-info">
+                                <div class="Order-infoType">{% trans "In stock:" %}</div>
+                                <div class="Order-infoContent">{{ price.stock }} {% trans "pcs" %}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+            {% else %}
+            <p>{% trans "This product is currently not available from any sellers." %}</p>
+            {% endif %}
+        </div>
+    </div>
+</div>

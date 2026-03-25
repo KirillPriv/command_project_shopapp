@@ -1,0 +1,199 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+  Discount: {{ discount.title }}
+{% endblock %}
+
+{% block extra_css %}
+<style>
+  .discount-detail {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 20px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  }
+  .discount-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .discount-header img {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+  }
+  .discount-info {
+    flex-grow: 1;
+  }
+  .discount-title {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+  .discount-value {
+    font-size: 22px;
+    color: #d9534f;
+    font-weight: 600;
+  }
+  .discount-description {
+    margin-top: 20px;
+    font-size: 16px;
+    line-height: 1.5;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+  .discount-dates {
+    margin-top: 20px;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+  }
+  .discount-date-icon {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    color: #555;
+  }
+  .discount-date-icon img {
+    width: 18px;
+    height: 18px;
+  }
+  .product-meta {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #666;
+  }
+
+  .product-list {
+    margin-top: 10px;
+  }
+
+  .product-list li {
+    margin-bottom: 5px;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="discount-detail">
+  <div class="discount-header">
+    {% if discount_type != 'cart' %}
+      {% if image_url %}
+        <img src="{{ image_url }}" alt="Изображение скидки">
+      {% else %}
+        <img src="{% static 'frontend/assets/img/no_image.png' %}" alt="Нет изображения">
+      {% endif %}
+    {% endif %}
+    <div class="discount-info">
+      <h1 class="discount-title">{{ discount.title }}</h1>
+      <div class="discount-value">
+        {% if discount.discount_type == 'percent' %}
+          Скидка {{ discount.value }} %
+        {% elif discount.discount_type == 'amount' %}
+          Скидка {{ discount.value }} ₽
+        {% else %}
+          Фиксированная стоимость {{ discount.value }} ₽
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  {% if discount.description %}
+  <div class="discount-description">
+    {{ discount.description|linebreaks }}
+  </div>
+  {% endif %}
+
+  <div class="discount-dates">
+    {% if discount.start_date %}
+      <div>
+        Дата начала: {{ discount.start_date|date:"d.m.Y H:i" }}
+      </div>
+    {% endif %}
+
+    {% if discount.end_date %}
+      <div>
+        Дата окончания: {{ discount.end_date|date:"d.m.Y H:i" }}
+      </div>
+    {% endif %}
+  </div>
+
+  {# Product Discount Details #}
+  {% if discount_type == 'product' %}
+    <h2>Детали скидки на товары</h2>
+
+    {% if discount.products.exists %}
+    <h3>Товары:</h3>
+    <ul class="product-list">
+      {% for product in discount.products.all %}
+        <li>{{ product.name }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+
+    {% if discount.categories.exists %}
+    <h3>Категории:</h3>
+    <ul class="category-list">
+      {% for category in discount.categories.all %}
+        <li>{{ category.name }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  {% endif %}
+
+  {# Bundle Discount Details #}
+  {% if discount_type == 'bundle' %}
+    <h2>Детали скидки на набор</h2>
+
+    {% if discount.group1_products.exists or discount.group1_categories.exists %}
+    <h3>Группа 1:</h3>
+    <ul class="product-list">
+      {% for product in discount.group1_products.all %}
+        <li>{{ product.name }}</li>
+      {% endfor %}
+      {% for category in discount.group1_categories.all %}
+        <li>{{ category.name }} (категория)</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+
+    {% if discount.group2_products.exists or discount.group2_categories.exists %}
+    <h3>Группа 2:</h3>
+    <ul class="product-list">
+      {% for product in discount.group2_products.all %}
+        <li>{{ product.name }}</li>
+      {% endfor %}
+      {% for category in discount.group2_categories.all %}
+        <li>{{ category.name }} (категория)</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  {% endif %}
+
+  {# Cart Discount Details #}
+  {% if discount_type == 'cart' %}
+    <h2>Условия скидки на корзину</h2>
+    <div class="cart-conditions">
+      {% if discount.min_total_price %}<p>Минимальная сумма: {{ discount.min_total_price }} ₽</p>{% endif %}
+      {% if discount.max_total_price %}<p>Максимальная сумма: {{ discount.max_total_price }} ₽</p>{% endif %}
+      {% if discount.min_items_count %}<p>Минимальное кол-во товаров: {{ discount.min_items_count }}</p>{% endif %}
+      {% if discount.max_items_count %}<p>Максимальное кол-во товаров: {{ discount.max_items_count }}</p>{% endif %}
+    </div>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'frontend/assets/plg/range/ion.rangeSlider.min.js' %}"></script>
+<script src="{% static 'frontend/assets/js/scripts.js' %}"></script>
+{% endblock %}

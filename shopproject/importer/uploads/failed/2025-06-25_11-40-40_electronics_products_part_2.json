@@ -1,0 +1,72 @@
+[
+    {
+        "name": "Холодильник Samsung 2223333",
+        "description": "Двухкамерный холодильник Samsung 2223333 с системой No Frost",
+        "brand": "Samsung",
+        "category": "Холодильники",
+        "image": "samsung_fridge.jpg",
+        "is_active": true,
+        "prices": [
+            {
+                "seller": "kirill.mosk2012@gmail.com",
+                "price": 660000.0,
+                "stock": 7,
+                "is_active": true
+            }
+        ]
+    },
+    {
+        "name": "iPhone 19 Pro",
+        "description": "Смартфон Apple iPhone 16 Pro 128GB, графитовый",
+        "brand": "Apple",
+        "category": "Смартфоны",
+        "image": "iphone15pro.jpg",
+        "is_active": true,
+        "prices": [
+            {
+                "seller": "kirill.mce@bk.ru",
+                "price": 400000.0,
+                "stock": 5,
+                "is_active": true
+            },
+            {
+                "seller": "kirill.mosk2012@gmail.com",
+                "price": 118990.0,
+                "stock": 3,
+                "is_active": true
+            }
+        ]
+    },
+    {
+        "name": "Стиральная машина LG 1111111",
+        "description": "Стиральная машина LG с функцией AI DD, пар и дозагрузка белья",
+        "brand": "LG",
+        "category": "Стиральные машины",
+        "image": "lg_washer.jpg",
+        "is_active": true,
+        "prices": [
+            {
+                "seller": "kirill.mosk2012@gmail.com",
+                "price": 2222222222.0,
+                "stock": 10,
+                "is_active": true
+            }
+        ]
+    },
+    {
+        "name": "Холодильник Xiaomi RB37A52",
+        "description": "Двухкамерный холодильник Xiaomi RB37A52 с системой No Frost",
+        "brand": "Xiaomi",
+        "category": "Холодильники",
+        "image": "Xiaomi_fridge.jpg",
+        "is_active": true,
+        "prices": [
+            {
+                "seller": "kirill.mce@bk.ru",
+                "price": 65990.0,
+                "stock": 7,
+                "is_active": true
+            }
+        ]
+    }
+]

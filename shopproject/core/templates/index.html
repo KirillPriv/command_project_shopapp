@@ -1,0 +1,366 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}Главная страница{% endblock %}
+
+{% block content %}
+
+<div class="Middle">
+    <div class="Section Section-columnSection">
+        <div class="wrap">
+            <div class="BannersHome">
+                <div class="Slider">
+                    <header class="Section-header Section-header_close">
+                        <h2 class="Section-title">
+                            {% trans "Banner" %}
+                        </h2>
+                        <div class="Section-control">
+                            <div class="Slider-navigate"></div>
+                        </div>
+                    </header>
+                    <div class="Slider-box">
+                        {% for banner in banners %}
+                        <div class="BannersHomeBlock">
+                            <div class="BannersHomeBlock-row">
+                                <div class="BannersHomeBlock-block">
+                                    <strong class="BannersHomeBlock-title">
+                                        <a href="#">{{ banner.product.name }}</a>
+                                    </strong>
+                                    <div class="BannersHomeBlock-price">за {{ banner.product.productprice.price }}₽
+                                    </div>
+                                </div>
+                                <div class="BannersHomeBlock-block">
+                                    <div class="BannersHomeBlock-content">{{ banner.description }}</div>
+                                </div>
+                                <div class="BannersHomeBlock-block">
+                                    <div class="BannersHomeBlock-img">
+                                        <a href="#">
+                                            {% if banner.product.image %}
+                                            <img src="{{ banner.image.url }}" alt="{{ banner.title }}">
+                                            {% else %}
+                                            {% endif %}
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% empty %}
+                        <p>No banners available.</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="Section Section_column Section_columnLeft Section_columnDesktop">
+        <div class="wrap">
+            <div class="Section-column">
+                <div class="Section-columnSection Section-columnSection_mark">
+                    <header class="Section-columnHeader">
+                        <strong class="Section-columnTitle">{% trans "LIMITED OFFERS" %}
+                        </strong>
+                    </header>
+                    <div class="Card"><a class="Card-picture" href="#"><img
+                            src="{% static 'frontend/assets/img/content/home/card.jpg' %}" alt="card.jpg"/></a>
+                        <div class="Card-content">
+                            <strong class="Card-title"><a href="#">Corsair Carbide Series Arctic White Steel</a>
+                            </strong>
+                            <div class="Card-description">
+                                <div class="Card-cost"><span class="Card-priceOld">$115.00</span><span
+                                        class="Card-price">$85.00</span>
+                                </div>
+                                <div class="Card-category">News / xbox
+                                </div>
+                            </div>
+                            <div class="CountDown" data-date="31.09.2020 03:59">
+                                <div class="CountDown-block">
+                                    <div class="CountDown-wrap">
+                                        <div class="CountDown-days">
+                                        </div>
+                                        <span class="CountDown-label">days</span>
+                                    </div>
+                                </div>
+                                <div class="CountDown-block">
+                                    <div class="CountDown-wrap">
+                                        <div class="CountDown-hours">
+                                        </div>
+                                        <span class="CountDown-label">hours</span>
+                                    </div>
+                                </div>
+                                <div class="CountDown-block">
+                                    <div class="CountDown-wrap">
+                                        <div class="CountDown-minutes">
+                                        </div>
+                                        <span class="CountDown-label">mins</span>
+                                    </div>
+                                </div>
+                                <div class="CountDown-block">
+                                    <div class="CountDown-wrap">
+                                        <div class="CountDown-secs">
+                                        </div>
+                                        <span class="CountDown-label">secs</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="Section-content">
+                <header class="Section-header">
+                    <h2 class="Section-title">{% trans "Popular Products" %}
+                    </h2>
+                </header>
+                <div class="Cards">
+                    {% if top_products %}
+                        {% for period,prod in top_products.items %}
+                            {% if prod %}
+                                <div class="Card">
+                                    <h3>{{ period }} </h3>
+                                    <a class="Card-picture"
+                                       href="{% url 'product:product_detail_view' prod.id %}">
+                                        {% if prod.image %}
+                                        <img src="{{ prod.image.url }}"
+                                             alt="{{ prod.name }}">
+                                        {% else %}
+                                        <img src="{% static 'frontend/assets/img/content/home/card.jpg' %}" alt="Нет изображения">
+                                        {% endif %}
+                                    </a>
+                                    <div class="Card-content">
+                                        <strong class="Card-title">
+                                            <a href="{% url 'product:product_detail_view' prod.id %}">
+                                                {{ prod.name }}</a>
+                                        </strong>
+                                        <div class="Card-description">
+                                            <div class="Card-cost">
+                                                <span class="Card-price">{{ prod.prices.first.price }}₽</span>
+                                            </div>
+                                            <div class="Card-category">{{ prod.category }}
+                                            </div>
+                                            <div class="Card-hover">
+                                                <form class="Card-btnForm"
+                                                      action="{% url 'cart:cart_add' prod.pk %}"
+                                                      method="post">
+                                                    {% csrf_token %}
+                                                    <input type="hidden" name="quantity" value="1">
+                                                    <input type="image" class="Card-btn"
+                                                           src="{% static 'frontend/assets/img/icons/card/cart.svg' %}"
+                                                           alt="В корзину">
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% else %}
+                                <h3>Пока что, нет просмотренных товаров</h3>
+                            {% endif %}
+                        {% endfor %}
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="Section Section_column Section_columnRight">
+        <div class="wrap">
+            <div class="Section-content">
+                <div class="Slider Slider_carousel">
+                    <header class="Section-header Section-header_close">
+                        <h2 class="Section-title">{% trans "Limited edition" %}
+                        </h2>
+                        <div class="Section-control">
+                            <div class="Slider-navigate">
+                            </div>
+                        </div>
+                    </header>
+                    <div class="Slider-box Cards">
+                        <div class="Slider-item">
+                            <div class="Slider-content">
+                                <div class="Card"><a class="Card-picture" href="#"><img
+                                        src="{% static 'frontend/assets/img/content/home/card.jpg' %}" alt="card.jpg"/></a>
+                                    <div class="Card-content">
+                                        <strong class="Card-title"><a href="#">Corsair Carbide Series Arctic White
+                                            Steel</a>
+                                        </strong>
+                                        <div class="Card-description">
+                                            <div class="Card-cost"><span class="Card-price">$85.00</span>
+                                            </div>
+                                            <div class="Card-category">Games / xbox
+                                            </div>
+                                            <div class="Card-hover"><a class="Card-btn" href="#"><img
+                                                    src="{% static 'frontend/assets/img/icons/card/cart.svg' %}"
+                                                    alt="cart.svg"/></a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="Slider-item">
+                            <div class="Slider-content">
+                                <div class="Card"><a class="Card-picture" href="#"><img
+                                        src="{% static 'frontend/assets/img/content/home/card.jpg' %}" alt="card.jpg"/></a>
+                                    <div class="Card-content">
+                                        <strong class="Card-title"><a href="#">Brand New Phone Smart Business</a>
+                                        </strong>
+                                        <div class="Card-description">
+                                            <div class="Card-cost"><span class="Card-price">$85.00</span>
+                                            </div>
+                                            <div class="Card-category">Games / xbox
+                                            </div>
+                                            <div class="Card-hover"><a class="Card-btn" href="#"><img
+                                                    src="{% static 'frontend/assets/img/icons/card/cart.svg' %}"
+                                                    alt="cart.svg"/></a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="Slider-item">
+                            <div class="Slider-content">
+                                <div class="Card"><a class="Card-picture" href="#"><img
+                                        src="{% static 'frontend/assets/img/content/home/card.jpg' %}" alt="card.jpg"/></a>
+                                    <div class="Card-content">
+                                        <strong class="Card-title"><a href="#">Mavic PRO Mini Drones Hobby RC
+                                            Quadcopter</a>
+                                        </strong>
+                                        <div class="Card-description">
+                                            <div class="Card-cost"><span class="Card-price">$185.00</span>
+                                            </div>
+                                            <div class="Card-category">Digital / xbox
+                                            </div>
+                                            <div class="Card-hover"><a class="Card-btn" href="#"><img
+                                                    src="{% static 'frontend/assets/img/icons/card/cart.svg' %}"
+                                                    alt="cart.svg"/></a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="Slider-item">
+                            <div class="Slider-content">
+                                <div class="Card"><a class="Card-picture" href="#"><img
+                                        src="{% static 'frontend/assets/img/content/home/card.jpg' %}" alt="card.jpg"/></a>
+                                    <div class="Card-content">
+                                        <strong class="Card-title"><a href="#">Corsair Carbide Series Arctic White
+                                            Steel</a>
+                                        </strong>
+                                        <div class="Card-description">
+                                            <div class="Card-cost"><span class="Card-price">$210.00</span>
+                                            </div>
+                                            <div class="Card-category">Media / xbox
+                                            </div>
+                                            <div class="Card-hover"><a class="Card-btn" href="#"><img
+                                                    src="{% static 'frontend/assets/img/icons/card/cart.svg' %}"
+                                                    alt="cart.svg"/></a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="Slider-item">
+                            <div class="Slider-content">
+                                <div class="Card"><a class="Card-picture" href="#"><img
+                                        src="{% static 'frontend/assets/img/content/home/card.jpg' %}" alt="card.jpg"/></a>
+                                    <div class="Card-content">
+                                        <strong class="Card-title"><a href="#">Mavic PRO Mini Drones Hobby RC
+                                            Quadcopter</a>
+                                        </strong>
+                                        <div class="Card-description">
+                                            <div class="Card-cost"><span class="Card-price">$185.00</span>
+                                            </div>
+                                            <div class="Card-category">Digital / xbox
+                                            </div>
+                                            <div class="Card-hover"><a class="Card-btn" href="#"><img
+                                                    src="{% static 'frontend/assets/img/icons/card/cart.svg' %}"
+                                                    alt="cart.svg"/></a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="Slider-item">
+                            <div class="Slider-content">
+                                <div class="Card"><a class="Card-picture" href="#"><img
+                                        src="{% static 'frontend/assets/img/content/home/card.jpg' %}" alt="card.jpg"/></a>
+                                    <div class="Card-content">
+                                        <strong class="Card-title"><a href="#">Corsair Carbide Series Arctic White
+                                            Steel</a>
+                                        </strong>
+                                        <div class="Card-description">
+                                            <div class="Card-cost"><span class="Card-price">$210.00</span>
+                                            </div>
+                                            <div class="Card-category">Media / xbox
+                                            </div>
+                                            <div class="Card-hover"><a class="Card-btn" href="#"><img
+                                                    src="{% static 'frontend/assets/img/icons/card/cart.svg' %}"
+                                                    alt="cart.svg"/></a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="Slider-item">
+                            <div class="Slider-content">
+                                <div class="Card"><a class="Card-picture" href="#"><img
+                                        src="{% static 'frontend/assets/img/content/home/card.jpg' %}" alt="card.jpg"/></a>
+                                    <div class="Card-content">
+                                        <strong class="Card-title"><a href="#">Mavic PRO Mini Drones Hobby RC
+                                            Quadcopter</a>
+                                        </strong>
+                                        <div class="Card-description">
+                                            <div class="Card-cost"><span class="Card-price">$185.00</span>
+                                            </div>
+                                            <div class="Card-category">Digital / xbox
+                                            </div>
+                                            <div class="Card-hover"><a class="Card-btn" href="#"><img
+                                                    src="{% static 'frontend/assets/img/icons/card/cart.svg' %}"
+                                                    alt="cart.svg"/></a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="Slider-item">
+                            <div class="Slider-content">
+                                <div class="Card"><a class="Card-picture" href="#"><img
+                                        src="{% static 'frontend/assets/img/content/home/card.jpg' %}" alt="card.jpg"/></a>
+                                    <div class="Card-content">
+                                        <strong class="Card-title"><a href="#">Corsair Carbide Series Arctic White
+                                            Steel</a>
+                                        </strong>
+                                        <div class="Card-description">
+                                            <div class="Card-cost"><span class="Card-price">$210.00</span>
+                                            </div>
+                                            <div class="Card-category">Media / xbox
+                                            </div>
+                                            <div class="Card-hover"><a class="Card-btn" href="#"><img
+                                                    src="{% static 'frontend/assets/img/icons/card/cart.svg' %}"
+                                                    alt="cart.svg"/></a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<!-- Перенесите специфичные для главной страницы скрипты -->
+<script src="{% static 'frontend/assets/plg/CountDown/countdown.js' %}"></script>
+<script src="{% static 'frontend/assets/plg/range/ion.rangeSlider.min.js' %}"></script>
+<script src="{% static 'frontend/assets/plg/Slider/slick.min.js' %}"></script>
+<script src="{% static 'frontend/assets/js/scripts.js' %}"></script>
+{% endblock %}

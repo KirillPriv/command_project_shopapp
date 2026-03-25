@@ -1,0 +1,439 @@
+
+[2025-06-25 11:39:29.751771+00:00] Start task 17 | file: electronics_products_part_1.json
+Calling process_import_file()
+������ process_import_file
+����� process_import_file
+Final status: FAILED | Finished: 2025-06-25 11:39:29.822936+00:00
+
+[2025-06-25 11:40:40.586195+00:00] Start task 18 | file: electronics_products_part_2.json
+Calling process_import_file()
+������ process_import_file
+����� process_import_file
+Final status: FAILED | Finished: 2025-06-25 11:40:40.668592+00:00
+
+[2025-06-25 11:45:49.332706+00:00] Start task 19 | file: electronics_products_part_2.json
+Calling process_import_file()
+Начало process_import_file
+Конец process_import_file
+process_import_file returned:
+Обработка файла: electronics_products_part_2.json
+Продукт уже существует: Холодильник Samsung 2223333
+Добавлена цена от kirill.mosk2012@gmail.com: 660000.0₽ (stock: 7)
+Продукт уже существует: iPhone 19 Pro
+Ошибка при добавлении цены от продавца: User matching query does not exist.
+Добавлена цена от kirill.mosk2012@gmail.com: 118990.0₽ (stock: 3)
+Продукт уже существует: Стиральная машина LG 1111111
+Цена слишком большая: 2222222222.0, пропускаем
+Продукт уже существует: Холодильник Xiaomi RB37A52
+О
+Final status: SUCCESS | Finished: 2025-06-25 11:45:49.366633+00:00
+
+[2025-06-25 11:57:17.949399+00:00] Start task 20 | file: electronics_products_part_2.json
+Calling process_import_file()
+Начало process_import_file
+Конец process_import_file
+process_import_file returned:
+Обработка файла: electronics_products_part_2.json
+Продукт уже существует: Холодильник Samsung 2223333
+Добавлена цена от kirill.mosk2012@gmail.com: 660000.0₽ (stock: 7)
+Продукт уже существует: iPhone 19 Pro
+Ошибка при добавлении цены от продавца: User matching query does not exist.
+Добавлена цена от kirill.mosk2012@gmail.com: 118990.0₽ (stock: 3)
+Продукт уже существует: Стиральная машина LG 1111111
+Цена слишком большая: 2222222222.0, пропускаем
+Продукт уже существует: Холодильник Xiaomi RB37A52
+О
+Final status: SUCCESS | Finished: 2025-06-25 11:57:17.983585+00:00
+
+[2025-06-25 11:57:44.635051+00:00] Start task 21 | file: sample_products_partial_broken.json
+Calling process_import_file()
+Начало process_import_file
+Конец process_import_file
+process_import_file returned:
+Обработка файла: sample_products_partial_broken.json
+Продукт уже существует: iPhone 15 Pro
+Ошибка при добавлении цены от продавца: User matching query does not exist.
+Добавлена цена от kirill.mosk2012@gmail.com: 117990.0₽ (stock: 3)
+Продукт уже существует: Холодильник Samsung RB37A52
+Ошибка при добавлении цены от продавца: User matching query does not exist.
+Продукт уже существует: iPhone 16 Pro
+Ошибка при добавлении цены от продавца: User matching query does not exist.
+Добавлена цена от kirill.
+Final status: SUCCESS | Finished: 2025-06-25 11:57:44.718490+00:00
+
+[2025-06-25 11:58:19.701173+00:00] Start task 22 | file: sample_products_full_broken.json
+Calling process_import_file()
+Начало process_import_file
+Ошибка в process_import_file: Expecting property name enclosed in double quotes: line 1 column 4 (char 3)
+Traceback (most recent call last):
+  File "C:\Users\Lenovo\PycharmProjects\command_project_shopapp\shopproject\importer\utils.py", line 40, in process_import_file
+    data = json.load(f)
+           ^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\json\__init__.py", line 293, in load
+    return loads(fp.read(),
+           ^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\json\decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\Lib\json\decoder.py", line 353, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 4 (char 3)
+
+Final status: FAILED | Finished: 2025-06-25 11:58:19.718154+00:00
+
+[2025-06-25 12:00:00.944640+00:00] Start task 23 | file: electronics_products_part_1.json
+Calling process_import_file()
+Начало process_import_file
+Конец process_import_file
+process_import_file returned:
+Обработка файла: electronics_products_part_1.json
+Продукт уже существует: Холодильник Samsung RB37A52
+Ошибка при добавлении цены от продавца: User matching query does not exist.
+Продукт уже существует: iPhone 16 Pro
+Ошибка при добавлении цены от продавца: User matching query does not exist.
+Добавлена цена от kirill.mosk2012@gmail.com: 118990.0₽ (stock: 3)
+Продукт уже существует: Стиральная машина LG F2V5VS9B
+Добавлена цена от kirill.mosk2012@gmail.com: 48990.0₽ (stock: 10)
+Продукт уже существует
+Final status: SUCCESS | Finished: 2025-06-25 12:00:00.963340+00:00
+
+[2025-06-25 12:02:20.074180+00:00] Start task 24 | file: electronics_products_part_1.json
+Calling process_import_file()
+Начало process_import_file
+Конец process_import_file
+process_import_file returned:
+Обработка файла: electronics_products_part_1.json
+Создан продукт: Холодильник Samsung RB37A52
+Ошибка при добавлении цены от продавца: User matching query does not exist.
+Создан продукт: iPhone 16 Pro
+Ошибка при добавлении цены от продавца: User matching query does not exist.
+Добавлена цена от kirill.mosk2012@gmail.com: 118990.0₽ (stock: 3)
+Создан продукт: Стиральная машина LG F2V5VS9B
+Добавлена цена от kirill.mosk2012@gmail.com: 48990.0₽ (stock: 10)
+Создан продукт: Холодильник Xiaomi RB37A52
+Оши
+Final status: SUCCESS | Finished: 2025-06-25 12:02:20.235069+00:00
+
+[2025-06-25 12:02:55.518814+00:00] Start task 25 | file: electronics_products_part_2.json
+Calling process_import_file()
+Начало process_import_file
+Конец process_import_file
+process_import_file returned:
+Обработка файла: electronics_products_part_2.json
+Создан продукт: Холодильник Samsung 2223333
+Добавлена цена от kirill.mosk2012@gmail.com: 660000.0₽ (stock: 7)
+Создан продукт: iPhone 19 Pro
+Ошибка при добавлении цены от продавца: User matching query does not exist.
+Добавлена цена от kirill.mosk2012@gmail.com: 118990.0₽ (stock: 3)
+Создан продукт: Стиральная машина LG 1111111
+Цена слишком большая: 2222222222.0, пропускаем
+Продукт уже существует: Холодильник Xiaomi RB37A52
+Ошибка при добавлении цен
+Final status: SUCCESS | Finished: 2025-06-25 12:02:55.608485+00:00
+
+[2025-06-25 12:19:11.554473+00:00] Start task 26 | file: electronics_products_part_1.json
+Calling process_import_file()
+Начало process_import_file
+Конец process_import_file
+process_import_file returned:
+Обработка файла: electronics_products_part_1.json
+Создан продукт: Холодильник Samsung RB37A52
+Ошибка при добавлении цены от продавца: User matching query does not exist.
+Создан продукт: iPhone 16 Pro
+Ошибка при добавлении цены от продавца: User matching query does not exist.
+Добавлена цена от kirill.mosk2012@gmail.com: 118990.0₽ (stock: 3)
+Создан продукт: Стиральная машина LG F2V5VS9B
+Добавлена цена от kirill.mosk2012@gmail.com: 48990.0₽ (stock: 10)
+Создан продукт: Холодильник Xiaomi RB37A52
+Оши
+Final status: SUCCESS | Finished: 2025-06-25 12:19:11.705458+00:00
+
+[2025-06-25 12:24:50.955923+00:00] Start task 27 | file: electronics_products_part_1.json
+Calling process_import_file()
+Начало process_import_file
+Конец process_import_file
+process_import_file returned:
+Обработка файла: electronics_products_part_1.json
+Создан продукт: Холодильник Samsung RB37A52
+Ошибка при добавлении цены от продавца: User matching query does not exist.
+Создан продукт: iPhone 16 Pro
+Ошибка при добавлении цены от продавца: User matching query does not exist.
+Добавлена цена от kirill.mosk2012@gmail.com: 118990.0₽ (stock: 3)
+Создан продукт: Стиральная машина LG F2V5VS9B
+Добавлена цена от kirill.mosk2012@gmail.com: 48990.0₽ (stock: 10)
+Создан продукт: Холодильник Xiaomi RB37A52
+Оши
+Final status: SUCCESS | Finished: 2025-06-25 12:24:51.108110+00:00
+
+[2025-06-25 12:25:28.301658+00:00] Start task 28 | file: electronics_products_part_2.json
+Calling process_import_file()
+Начало process_import_file
+Конец process_import_file
+process_import_file returned:
+Обработка файла: electronics_products_part_2.json
+Создан продукт: Холодильник Samsung 2223333
+Добавлена цена от kirill.mosk2012@gmail.com: 660000.0₽ (stock: 7)
+Создан продукт: iPhone 19 Pro
+Ошибка при добавлении цены от продавца: User matching query does not exist.
+Добавлена цена от kirill.mosk2012@gmail.com: 118990.0₽ (stock: 3)
+Создан продукт: Стиральная машина LG 1111111
+Цена слишком большая: 2222222222.0, пропускаем
+Продукт уже существует: Холодильник Xiaomi RB37A52
+Ошибка при добавлении цен
+Final status: SUCCESS | Finished: 2025-06-25 12:25:28.389139+00:00
+
+[2025-06-25 12:30:21.249506+00:00] Start task 29 | file: electronics_products_part_1.json
+Calling process_import_file()
+Начало process_import_file
+Конец process_import_file
+process_import_file returned:
+Обработка файла: electronics_products_part_1.json
+Создан продукт: Холодильник Samsung RB37A52
+Ошибка при добавлении цены от продавца: User matching query does not exist.
+Создан продукт: iPhone 16 Pro
+Ошибка при добавлении цены от продавца: User matching query does not exist.
+Добавлена цена от kirill.mosk2012@gmail.com: 118990.0₽ (stock: 3)
+Создан продукт: Стиральная машина LG F2V5VS9B
+Добавлена цена от kirill.mosk2012@gmail.com: 48990.0₽ (stock: 10)
+Создан продукт: Холодильник Xiaomi RB37A52
+Оши
+Final status: SUCCESS | Finished: 2025-06-25 12:30:21.397568+00:00
+
+[2025-06-25 12:31:07.578338+00:00] Start task 30 | file: electronics_products_part_2.json
+Calling process_import_file()
+Начало process_import_file
+Конец process_import_file
+process_import_file returned:
+Обработка файла: electronics_products_part_2.json
+Создан продукт: Холодильник Samsung 2223333
+Добавлена цена от kirill.mosk2012@gmail.com: 660000.0₽ (stock: 7)
+Создан продукт: iPhone 19 Pro
+Ошибка при добавлении цены от продавца: User matching query does not exist.
+Добавлена цена от kirill.mosk2012@gmail.com: 118990.0₽ (stock: 3)
+Создан продукт: Стиральная машина LG 1111111
+Цена слишком большая: 2222222222.0, пропускаем
+Продукт уже существует: Холодильник Xiaomi RB37A52
+Ошибка при добавлении цен
+Final status: SUCCESS | Finished: 2025-06-25 12:31:07.645415+00:00
+
+[2025-06-25 12:36:06.178894+00:00] Start task 31 | file: electronics_products_part_2.json
+Calling process_import_file()
+Начало process_import_file
+Конец process_import_file
+process_import_file returned:
+Обработка файла: electronics_products_part_2.json
+Создан продукт: Холодильник Samsung 2223333
+Добавлена цена от kirill.mosk2012@gmail.com: 660000.0₽ (stock: 7)
+Создан продукт: iPhone 19 Pro
+Ошибка при добавлении цены от продавца: User matching query does not exist.
+Добавлена цена от kirill.mosk2012@gmail.com: 118990.0₽ (stock: 3)
+Создан продукт: Стиральная машина LG 1111111
+Цена слишком большая: 2222222222.0, пропускаем
+Создан продукт: Холодильник Xiaomi RB37A52
+Ошибка при добавлении цены от про
+Final status: SUCCESS | Finished: 2025-06-25 12:36:06.260007+00:00
+
+[2025-06-25 12:36:38.652202+00:00] Start task 32 | file: electronics_products_part_1.json
+Calling process_import_file()
+Начало process_import_file
+Конец process_import_file
+process_import_file returned:
+Обработка файла: electronics_products_part_1.json
+Создан продукт: Холодильник Samsung RB37A52
+Ошибка при добавлении цены от продавца: User matching query does not exist.
+Создан продукт: iPhone 16 Pro
+Ошибка при добавлении цены от продавца: User matching query does not exist.
+Добавлена цена от kirill.mosk2012@gmail.com: 118990.0₽ (stock: 3)
+Создан продукт: Стиральная машина LG F2V5VS9B
+Добавлена цена от kirill.mosk2012@gmail.com: 48990.0₽ (stock: 10)
+Продукт уже существует: Холодильник Xiaomi RB3
+Final status: SUCCESS | Finished: 2025-06-25 12:36:38.781352+00:00
+
+[2025-06-25 12:40:16.929253+00:00] Start task 33 | file: electronics_products_part_1.json
+Calling process_import_file()
+Начало process_import_file
+Конец process_import_file
+process_import_file returned:
+Обработка файла: electronics_products_part_1.json
+Создан продукт: Холодильник Samsung RB37A52
+Ошибка при добавлении цены от продавца: User matching query does not exist.
+Создан продукт: iPhone 16 Pro
+Ошибка при добавлении цены от продавца: User matching query does not exist.
+Добавлена цена от kirill.mosk2012@gmail.com: 118990.0₽ (stock: 3)
+Создан продукт: Стиральная машина LG F2V5VS9B
+Добавлена цена от kirill.mosk2012@gmail.com: 48990.0₽ (stock: 10)
+Создан продукт: Холодильник Xiaomi RB37A52
+Оши
+Final status: SUCCESS | Finished: 2025-06-25 12:40:17.069234+00:00
+
+[2025-06-25 12:40:38.076748+00:00] Start task 34 | file: electronics_products_part_2.json
+Calling process_import_file()
+Начало process_import_file
+Конец process_import_file
+process_import_file returned:
+Обработка файла: electronics_products_part_2.json
+Создан продукт: Холодильник Samsung 2223333
+Добавлена цена от kirill.mosk2012@gmail.com: 660000.0₽ (stock: 7)
+Создан продукт: iPhone 19 Pro
+Ошибка при добавлении цены от продавца: User matching query does not exist.
+Добавлена цена от kirill.mosk2012@gmail.com: 118990.0₽ (stock: 3)
+Создан продукт: Стиральная машина LG 1111111
+Цена слишком большая: 2222222222.0, пропускаем
+Продукт уже существует: Холодильник Xiaomi RB37A52
+Ошибка при добавлении цен
+Final status: SUCCESS | Finished: 2025-06-25 12:40:38.156913+00:00
+
+[2025-06-25 12:48:53.907030+00:00] Start task 35 | file: electronics_products_part_2.json
+Calling process_import_file()
+Начало process_import_file
+Конец process_import_file
+process_import_file returned:
+Обработка файла: electronics_products_part_2.json
+Продукт уже существует: Холодильник Samsung 2223333
+Добавлена цена от kirill.mosk2012@gmail.com: 660000.0₽ (stock: 7)
+Продукт уже существует: iPhone 19 Pro
+Ошибка при добавлении цены от продавца: User matching query does not exist.
+Добавлена цена от kirill.mosk2012@gmail.com: 118990.0₽ (stock: 3)
+Продукт уже существует: Стиральная машина LG 1111111
+Цена слишком большая: 2222222222.0, пропускаем
+Продукт уже существует: Холодильник Xiaomi RB37A52
+О
+Final status: SUCCESS | Finished: 2025-06-25 12:48:53.940122+00:00
+
+[2025-06-25 13:01:36.511861+00:00] Start task 36 | file: electronics_products_part_1.json
+Calling process_import_file()
+Начало process_import_file
+Конец process_import_file
+process_import_file returned:
+Обработка файла: electronics_products_part_1.json
+Создан продукт: Холодильник Samsung RB37A52
+Ошибка при добавлении цены от продавца: User matching query does not exist.
+Создан продукт: iPhone 16 Pro
+Ошибка при добавлении цены от продавца: User matching query does not exist.
+Добавлена цена от kirill.mosk2012@gmail.com: 118990.0₽ (stock: 3)
+Создан продукт: Стиральная машина LG F2V5VS9B
+Добавлена цена от kirill.mosk2012@gmail.com: 48990.0₽ (stock: 10)
+Создан продукт: Холодильник Xiaomi RB37A52
+Оши
+Final status: SUCCESS | Finished: 2025-06-25 13:01:36.648557+00:00
+
+[2025-06-25 13:05:50.647248+00:00] Start task 37 | file: electronics_products_part_2.json
+Calling process_import_file()
+Начало process_import_file
+Конец process_import_file
+process_import_file returned:
+Обработка файла: electronics_products_part_2.json
+Создан продукт: Холодильник Samsung 2223333
+Добавлена цена от kirill.mosk2012@gmail.com: 660000.0₽ (stock: 7)
+Создан продукт: iPhone 19 Pro
+Ошибка при добавлении цены от продавца: User matching query does not exist.
+Добавлена цена от kirill.mosk2012@gmail.com: 118990.0₽ (stock: 3)
+Создан продукт: Стиральная машина LG 1111111
+Цена слишком большая: 2222222222.0, пропускаем
+Продукт уже существует: Холодильник Xiaomi RB37A52
+Ошибка при добавлении цен
+Final status: SUCCESS | Finished: 2025-06-25 13:05:50.739271+00:00
+
+[2025-06-25 13:18:32.210028+00:00] Start task 38 | file: electronics_products_part_1.json
+Calling process_import_file()
+Начало process_import_file
+Конец process_import_file
+process_import_file returned:
+Обработка файла: electronics_products_part_1.json
+Продукт уже существует: Холодильник Samsung RB37A52
+Ошибка при добавлении цены от продавца: User matching query does not exist.
+Продукт уже существует: iPhone 16 Pro
+Ошибка при добавлении цены от продавца: User matching query does not exist.
+Добавлена цена от kirill.mosk2012@gmail.com: 118990.0₽ (stock: 3)
+Продукт уже существует: Стиральная машина LG F2V5VS9B
+Добавлена цена от kirill.mosk2012@gmail.com: 48990.0₽ (stock: 10)
+Продукт уже существует
+Final status: SUCCESS | Finished: 2025-06-25 13:18:32.234394+00:00
+
+[2025-06-25 13:20:29.912819+00:00] Start task 39 | file: electronics_products_part_1.json
+Calling process_import_file()
+Начало process_import_file
+Конец process_import_file
+process_import_file returned:
+Обработка файла: electronics_products_part_1.json
+Создан продукт: Холодильник Samsung RB37A52
+Ошибка при добавлении цены от продавца: User matching query does not exist.
+Создан продукт: iPhone 16 Pro
+Ошибка при добавлении цены от продавца: User matching query does not exist.
+Добавлена цена от kirill.mosk2012@gmail.com: 118990.0₽ (stock: 3)
+Создан продукт: Стиральная машина LG F2V5VS9B
+Добавлена цена от kirill.mosk2012@gmail.com: 48990.0₽ (stock: 10)
+Создан продукт: Холодильник Xiaomi RB37A52
+Оши
+Final status: SUCCESS | Finished: 2025-06-25 13:20:29.933298+00:00
+
+[2025-06-25 13:26:37.174753+00:00] Start task 40 | file: electronics_products_part_1.json
+Calling process_import_file()
+Начало process_import_file
+Конец process_import_file
+process_import_file returned:
+Обработка файла: electronics_products_part_1.json
+Создан продукт: Холодильник Samsung RB37A52
+Ошибка при добавлении цены от продавца: User matching query does not exist.
+Создан продукт: iPhone 16 Pro
+Ошибка при добавлении цены от продавца: User matching query does not exist.
+Добавлена цена от kirill.mosk2012@gmail.com: 118990.0₽ (stock: 3)
+Создан продукт: Стиральная машина LG F2V5VS9B
+Добавлена цена от kirill.mosk2012@gmail.com: 48990.0₽ (stock: 10)
+Создан продукт: Холодильник Xiaomi RB37A52
+Оши
+Final status: SUCCESS | Finished: 2025-06-25 13:26:37.192739+00:00
+
+[2025-06-25 15:13:17.932367+00:00] Start task 41 | file: electronics_products_part_1.json
+Calling process_import_file()
+Начало process_import_file
+Конец process_import_file
+process_import_file returned:
+Обработка файла: electronics_products_part_1.json
+Создан продукт: Холодильник Samsung RB37A52
+Ошибка при добавлении цены от продавца: User matching query does not exist.
+Создан продукт: iPhone 16 Pro
+Ошибка при добавлении цены от продавца: User matching query does not exist.
+Добавлена цена от kirill.mosk2012@gmail.com: 118990.0₽ (stock: 3)
+Создан продукт: Стиральная машина LG F2V5VS9B
+Добавлена цена от kirill.mosk2012@gmail.com: 48990.0₽ (stock: 10)
+Создан продукт: Холодильник Xiaomi RB37A52
+Оши
+Final status: SUCCESS | Finished: 2025-06-25 15:13:17.955461+00:00
+
+[2025-06-25 15:44:36.745254+00:00] Start task 1 | file: electronics_products_part_1.json
+Calling process_import_file()
+Начало process_import_file
+Конец process_import_file
+process_import_file returned:
+Обработка файла: electronics_products_part_1.json
+Создан продукт: Холодильник Samsung RB37A52
+Ошибка при добавлении цены от продавца: User matching query does not exist.
+Создан продукт: iPhone 16 Pro
+Ошибка при добавлении цены от продавца: User matching query does not exist.
+Добавлена цена от kirill.mosk2012@gmail.com: 118990.0₽ (stock: 3)
+Создан продукт: Стиральная машина LG F2V5VS9B
+Добавлена цена от kirill.mosk2012@gmail.com: 48990.0₽ (stock: 10)
+Создан продукт: Холодильник Xiaomi RB37A52
+Оши
+Final status: SUCCESS | Finished: 2025-06-25 15:44:36.941846+00:00
+
+[2025-06-25 15:46:10.061702+00:00] Start task 2 | file: electronics_products_part_1.json
+Calling process_import_file()
+Начало process_import_file
+Конец process_import_file
+process_import_file returned:
+Обработка файла: electronics_products_part_1.json
+Продукт уже существует: Холодильник Samsung RB37A52
+Ошибка при добавлении цены от продавца: User matching query does not exist.
+Продукт уже существует: iPhone 16 Pro
+Ошибка при добавлении цены от продавца: User matching query does not exist.
+Добавлена цена от kirill.mosk2012@gmail.com: 118990.0₽ (stock: 3)
+Продукт уже существует: Стиральная машина LG F2V5VS9B
+Добавлена цена от kirill.mosk2012@gmail.com: 48990.0₽ (stock: 10)
+Продукт уже существует
+Final status: SUCCESS | Finished: 2025-06-25 15:46:10.083031+00:00

@@ -1,0 +1,132 @@
+[
+    {
+        "name": "Холодильник Samsung RB37A52",
+        "description": "Двухкамерный холодильник Samsung RB37A52 с системой No Frost",
+        "brand": "Samsung",
+        "category": "Холодильники",
+        "image": "samsung_fridge.jpg",
+        "is_active": true,
+        "prices": [
+            {
+                "seller": "kirill.mce@bk.ru",
+                "price": 65990.0,
+                "stock": 7,
+                "is_active": true
+            }
+        ]
+    },
+    {
+        "name": "iPhone 16 Pro",
+        "description": "Смартфон Apple iPhone 16 Pro 128GB, графитовый",
+        "brand": "Apple",
+        "category": "Смартфоны",
+        "image": "iphone15pro.jpg",
+        "is_active": true,
+        "prices": [
+            {
+                "seller": "kirill.mce@bk.ru",
+                "price": 139990.0,
+                "stock": 5,
+                "is_active": true
+            },
+            {
+                "seller": "kirill.mosk2012@gmail.com",
+                "price": 118990.0,
+                "stock": 3,
+                "is_active": true
+            }
+        ]
+    },
+    {
+        "name": "Стиральная машина LG F2V5VS9B",
+        "description": "Стиральная машина LG с функцией AI DD, пар и дозагрузка белья",
+        "brand": "LG",
+        "category": "Стиральные машины",
+        "image": "lg_washer.jpg",
+        "is_active": true,
+        "prices": [
+            {
+                "seller": "kirill.mosk2012@gmail.com",
+                "price": 48990.0,
+                "stock": 10,
+                "is_active": true
+            }
+        ]
+    },
+    {
+        "name": "Холодильник Xiaomi RB37A52",
+        "description": "Двухкамерный холодильник Xiaomi RB37A52 с системой No Frost",
+        "brand": "Xiaomi",
+        "category": "Холодильники",
+        "image": "Xiaomi_fridge.jpg",
+        "is_active": true,
+        "prices": [
+            {
+                "seller": "kirill.mce@bk.ru",
+                "price": 65990.0,
+                "stock": 7,
+                "is_active": true
+            }
+        ]
+    },
+    {
+        "name": "Холодильник LG RB37A52",
+        "description": "Двухкамерный холодильник LG RB37A52 с системой No Frost",
+        "brand": "LG",
+        "category": "Холодильники",
+        "image": "LG_fridge.jpg",
+        "is_active": true,
+        "prices": [
+            {
+                "seller": "kirill.mce@bk.ru",
+                "price": 65990.0,
+                "stock": 7,
+                "is_active": true
+            }
+        ]
+    },
+    {
+        "name": "iPhone 17 Pro",
+        "description": "Смартфон Apple iPhone 17 Pro 128GB, графитовый",
+        "brand": "Apple",
+        "category": "Смартфоны",
+        "image": "iphone15pro.jpg",
+        "is_active": true,
+        "prices": [
+            {
+                "seller": "kirill.mce@bk.ru",
+                "price": 149990.0,
+                "stock": 5,
+                "is_active": true
+            },
+            {
+                "seller": "kirill.mosk2012@gmail.com",
+                "price": 119990.0,
+                "stock": 3,
+                "is_active": true
+            }
+        ]
+    },
+    {
+        "name": "iPhone 15 Pro",
+        "description": "Смартфон Apple iPhone 15 Pro 128GB, графитовый",
+        "brand": "Apple",
+        "category": "Смартфоны",
+        "image": "iphone15pro.jpg",
+        "is_active": true,
+        "prices": [
+            {
+                "seller": "kirill.mce@bk.ru",
+                "price": 119990.0,
+                "stock": 5,
+                "is_active": true
+            },
+            {
+                "seller": "kirill.mosk2012@gmail.com",
+                "price": 117990.0,
+                "stock": 3,
+                "is_active": true
+            }
+        ]
+    }
+]

@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="Middle Middle_top">
+    <div class="Section">
+        <div class="wrap">
+            <form class="form Payment" action="{% url 'payment:process_payment' order.id %}" method="post">
+                {% csrf_token %}
+                <input type="hidden" name="payment_type" value="random">
+
+                <div class="Payment-card">
+                    <div class="form-group">
+                        <label class="form-label">Номер счета</label>
+                        <input class="form-input Payment-bill" id="account-number"
+                               name="card_number" type="text" placeholder="9999 9999">
+                    </div>
+                    <div class="form-group">
+                        <button type="button" class="btn btn_success Payment-generate"
+                                id="generate-account">Сгенерировать случайный счет</button>
+                    </div>
+                </div>
+
+                <div class="Payment-pay">
+                    <button type="submit" class="btn btn_primary">Оплатить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('generate-account').addEventListener('click', function() {
+    // Генерируем случайный 8-значный номер
+    const randomAccount = Math.floor(10000000 + Math.random() * 90000000);
+    document.getElementById('account-number').value = randomAccount;
+});
+</script>
+{% endblock %}

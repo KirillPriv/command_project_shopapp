@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="Middle Middle_top">
+    <div class="Section Section_column Section_columnRight">
+        <div class="wrap">
+            <div class="Section-content">
+                <div class="Order-block Order-block_OPEN">
+                    <header class="Section-header">
+                        <strong class="Section-title">Ошибка оплаты</strong>
+                    </header>
+                    <div class="Order-blockContent">
+                        <div class="Order-information">
+                            <div class="Order-informationIcon">
+                                <img src="{% static 'frontend/assets/img/icons/error.svg' %}" alt="error"/>
+                            </div>
+                            <div class="Order-informationText">
+                                <p>При обработке платежа для заказа <strong>#{{ order.id }}</strong> произошла ошибка.</p>
+                                <div class="Order-errorBlock">
+                                    <strong>Сообщение об ошибке:</strong>
+                                    <p>{{ error_message }}</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="Order-footer">
+                            <a class="btn btn_primary" href="{% url 'payment:payment' order.id %}">
+                                Попробовать снова
+                            </a>
+                            <a class="btn btn_muted" href="{% url 'order:order_detail' order.id %}">
+                                Вернуться к заказу
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.Order-errorBlock {
+    background: #FFEBEE;
+    border-left: 4px solid #F44336;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 0 4px 4px 0;
+}
+</style>
+{% endblock %}

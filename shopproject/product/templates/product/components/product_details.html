@@ -1,0 +1,192 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+{% block content %}
+<div class="Product">
+    <div class="ProductCard">
+        <div class="ProductCard-look">
+            <div class="ProductCard-photo">
+                {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-image">
+                {% else %}
+                {% trans "No image available" %}
+                {% endif %}
+            </div>
+        </div>
+        <div class="ProductCard-desc">
+            <div class="ProductCard-header">
+                <h2 class="ProductCard-title">{{ product.name }}</h2>
+                <div class="ProductCard-info">
+                    <div class="ProductCard-cost">
+                        <div class="ProductCard-price">
+                            {% if average_price %}
+                            {{ average_price|floatformat:2 }}₽
+                            {% else %}
+                            {% trans "Price not specified" %}
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                <div class="ProductCard-text">
+                    <p>{{ product.description }}</p>
+                </div>
+                <div class="ProductCard-cart">
+                    <div class="ProductCard-cartElement ProductCard-cartElement_amount">
+                        <div class="Amount Amount_product">
+                            <button class="Amount-remove" type="button" id="decrease-quantity"></button>
+                            <input class="Amount-input form-input" name="quantity" type="number" value="1" min="1"
+                                   id="quantity-input">
+                            <button class="Amount-add" type="button" id="increase-quantity"></button>
+                        </div>
+                    </div>
+                    <select id="seller-select" class="form-select" style="margin-left: 20px; margin-right: 20px">
+                        {% for product_price in product_prices %}
+                            <option value="{{ product_price.id }}" data-stock="{{ product_price.stock }}">
+                                {{ product_price.seller.profile.shop_name }} - {{ product_price.price }}₽ ({% trans "in stock" %}: {{ product_price.stock }})
+                            </option>
+                        {% endfor %}
+                    </select>
+                    <form id="buy-form" method="post">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn_primary">
+                            <img class="btn-icon" src="{% static 'frontend/assets/img/icons/card/cart_white.svg' %}" alt="{% trans 'Buy' %}"/>
+                            <span class="btn-content">{% trans "Buy" %}</span>
+                        </button>
+                    </form>
+
+                    <!-- Модальное окно -->
+                    <div id="modal_open" class="my_modal" style="display: none;">
+                        <div class="my_modal-dialog">
+                            <div class="my_modal-content">
+                                <div class="my_modal-header">
+                                    <p class="my_modal-title">{% trans "Congratulations!" %}</p>
+                                    <a href="#" title="{% trans 'Close modal window' %}" class="close" id="modal-close">×</a>
+                                </div>
+                                <div class="my_modal-body">
+                                    <p>{% trans "The product has been successfully added to the cart!" %}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <a class="btn btn_primary" href="{% url 'product:add_to_comparison' product.id %}"
+               style="margin-top: 20px;">
+                <span class="btn-content">{% trans "Add to comparison" %}</span>
+            </a>
+
+            <!-- Здесь можно добавить функционал добавления в корзину -->
+        </div>
+    </div>
+
+    <!-- Начало табов -->
+    <div class="Tabs Tabs_default">
+        <div class="Tabs-links">
+            <a class="Tabs-link Tabs-link_ACTIVE" href="#description">
+                <span>{% trans "Description" %}</span>
+            </a>
+            <a class="Tabs-link" href="#features">
+                <span>{% trans "Specifications" %}</span>
+            </a>
+            <a class="Tabs-link" href="#sellers">
+                <span>{% trans "Sellers" %}</span>
+            </a>
+            <a class="Tabs-link" href="#reviews">
+                <span>{% blocktrans %}Reviews ({{ review_count }}){% endblocktrans %}</span>
+            </a>
+        </div>
+        <div class="Tabs-wrap">
+            <div class="Tabs-block Tabs-block_ACTIVE" id="description">
+                <h2>{{ product.name }}</h2>
+                <p>{{ product.description }}</p>
+                <table class="Product-features">
+                    <thead>
+                    <tr>
+                        <th class="Feature-name">{% trans "Feature" %}</th>
+                        <th class="Feature-value">{% trans "Value" %}</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td class="Feature-name">{% trans "Type" %}</td>
+                        <td class="Feature-value">{{ product.category.name }}</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <!-- Характеристики -->
+            <div class="Tabs-block" id="features">
+                <h3>{% trans "Specifications" %}</h3>
+                {% if product.attribute_values.exists %}
+                <table class="Product-features">
+                    <tbody>
+                    {% for attribute_value in product.attribute_values.all %}
+                    <tr>
+                        <td class="Feature-name">
+                            {{ attribute_value.attribute.name }}
+                        </td>
+                        <td class="Feature-value">{{ attribute_value.value }}</td>
+                    </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <p>{% trans "No specifications provided." %}</p>
+                {% endif %}
+            </div>
+
+            <!-- Продавцы -->
+            <div class="Tabs-block" id="sellers">
+                {% include 'product/components/sellers_block.html' %}
+            </div>
+
+            <div class="Tabs-block" id="reviews">
+                {% if user.is_authenticated %}
+                    {% include 'product/components/reviews_block.html' %}
+                {% else %}
+                    <p>
+                        {% url 'account:login' as login_url %}
+                        {% blocktrans with url=login_url %}
+                        To leave a review, please <a href="{{ url }}?next={{ request.path }}">log in</a>.
+                        {% endblocktrans %}
+                    </p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" type="text/css" href="{% static 'frontend/assets/css/product.css' %}">
+{% endblock %}
+
+{% block extra_js %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/ion-rangeslider/2.3.1/css/ion.rangeSlider.min.css"/>
+
+<script>
+  window.jqFull = null;
+</script>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js" onload="
+    window.jqFull = jQuery.noConflict(true);
+    window.jQuery = window.jqFull;
+    window.$ = window.jqFull;
+"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/ion-rangeslider/2.3.1/js/ion.rangeSlider.min.js" onload="
+    window.jQuery = window._jqBackup;
+    delete window._jqBackup;
+"></script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    window.jqFull(".CategoriesButton-title").on("click", function () {
+      window.jqFull(this).next(".CategoriesButton-content").slideToggle(200);
+    });
+  });
+</script>
+
+<script src="{% static 'frontend/assets/js/scripts.js' %}"></script>
+<script src="{% static 'frontend/assets/js/product_detail.js' %}"></script>
+{% endblock %}
